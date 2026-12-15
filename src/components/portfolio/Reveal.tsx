@@ -7,8 +7,10 @@ export function Reveal({
   children,
   className,
   delay = 0,
+  id,
 }: {
   children: ReactNode;
+  id?: string;
   className?: string;
   delay?: number;
 }) {
@@ -31,7 +33,7 @@ export function Reveal({
   }, []);
 
   return (
-    <div ref={ref} className={cn("reveal", className)} style={{ transitionDelay: `${delay}ms` }}>
+    <div ref={ref} id={id} className={cn("reveal", className)} style={{ transitionDelay: `${delay}ms` }}>
       {children}
     </div>
   );

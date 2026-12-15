@@ -40,22 +40,22 @@ export function TypingText({
   }, [playing, deleting, count, phrase.length, phrases.length]);
 
   return (
-    <div className="flex items-center justify-center gap-3">
+    <div className="flex items-center gap-3">
       <p
-        className="flex min-h-[2.25rem] items-center text-xl font-medium text-rose-mauve sm:text-2xl"
+        className="flex min-h-[2rem] items-center text-lg text-muted-foreground sm:text-xl"
         data-testid="typing-text"
       >
         <span dir="auto">{phrase.slice(0, count)}</span>
         <span
           aria-hidden
-          className={`ms-1 inline-block h-6 w-0.5 rounded-full bg-rose-mauve ${playing ? "animate-pulse" : ""}`}
+          className={`ms-1 inline-block h-5 w-px bg-foreground ${playing ? "animate-pulse" : ""}`}
         />
       </p>
       <button
         type="button"
         onClick={() => setPlaying((p) => !p)}
         aria-label={playing ? pauseLabel : playLabel}
-        className="glass grid size-8 shrink-0 place-items-center rounded-full text-rose-mauve transition-colors hover:text-rose-deep"
+        className="pill-glass size-8 shrink-0 text-muted-foreground hover:text-foreground"
       >
         {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
       </button>

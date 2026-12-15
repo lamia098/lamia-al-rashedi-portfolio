@@ -34,6 +34,8 @@ export const profile = {
   name: { en: "Lamia Al-Rashedi", ar: "لمياء الرشيدي" },
   nameEn: "Lamia Al-Rashedi",
   initials: "LR",
+  handle: "@lamia.alrashedi",
+  shortHandle: "@lamia",
   // Avatar image; set to null to show the initials circle instead.
   avatar: avatarAsset.url as string | null,
   bio: {
@@ -68,7 +70,7 @@ export const experience: Experience[] = [
       en: "Cybersecurity Department, Majmaah University",
       ar: "إدارة الأمن السيبراني، جامعة المجمعة",
     },
-    dates: { en: "June 2026 – August 2026", ar: "يونيو 2026 – أغسطس 2026" },
+    dates: { en: "Jun – Aug 2026", ar: "يونيو – أغسطس 2026" },
     bullets: {
       en: [
         "Monitored email security and threats using Microsoft Defender and the Microsoft 365 Security portal.",
@@ -104,14 +106,19 @@ export const interests = [
   },
 ] as const;
 
-export const interestTags = [
-  "LLMs",
-  "Prompt Engineering",
-  "AI Agents",
-  "Machine Learning",
-  "Ethical Hacking",
-  "Data Privacy",
+// Shown as a list; the ones marked `more` appear after pressing "More…".
+export const interestList: { id: string; title: Localized; more?: true }[] = [
+  { id: "genai", title: { en: "Generative AI", ar: "الذكاء الاصطناعي التوليدي" } },
+  { id: "security", title: { en: "Cybersecurity", ar: "الأمن السيبراني" } },
+  { id: "agents", title: { en: "LLMs & AI Agents", ar: "النماذج اللغوية والوكلاء الأذكياء" } },
+  { id: "prompt", title: { en: "Prompt Engineering", ar: "هندسة الأوامر" }, more: true },
+  { id: "ml", title: { en: "Machine Learning", ar: "تعلم الآلة" }, more: true },
+  { id: "hacking", title: { en: "Ethical Hacking", ar: "الاختراق الأخلاقي" }, more: true },
+  { id: "privacy", title: { en: "Data Privacy", ar: "خصوصية البيانات" }, more: true },
 ];
+
+// How many certificates the short list shows before "View all".
+export const TOP_CERTIFICATES = 4;
 
 export type Certificate = {
   id: string;
@@ -228,6 +235,18 @@ export const certificates: Certificate[] = [
   },
 ];
 
+/** Certificates whose title or issuer (in either language) contains the search text. */
+export function filterCertificates(list: Certificate[], query: string): Certificate[] {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return list;
+  const texts = (value: Localized) => (typeof value === "string" ? [value] : [value.en, value.ar]);
+  return list.filter((certificate) =>
+    [...texts(certificate.title), ...texts(certificate.issuer)].some((text) =>
+      text.toLowerCase().includes(needle),
+    ),
+  );
+}
+
 export type Project = {
   id: string;
   title: Localized;
@@ -300,6 +319,35 @@ export const ui = {
     contactTitle: "Get in Touch",
     contactText: "I'd love to connect and exchange ideas about AI and cybersecurity.",
     linkedinButton: "Connect on LinkedIn",
+    readMore: "Read more…",
+    heroSubtitle: "Generative AI — Cybersecurity",
+    viewCertificates: "View certificates",
+    glow: "Glow",
+    glowToggle: "Animated background glow",
+    online: "Online…",
+    openLinkedin: "Open LinkedIn profile",
+    interestsLabel: "Interests",
+    more: "More…",
+    less: "Less",
+    newMessage: "New message from @lamia",
+    like: "Like",
+    analyzing: "Analyzing skills…",
+    waveToggle: "Waveform animation",
+    pageProgress: "Page progress",
+    today: "Today",
+    details: "Details",
+    hideDetails: "Hide details",
+    certificatesLabel: "Certificates",
+    viewAll: "View all",
+    hideAll: "Hide gallery",
+    allCertificates: "All certificates",
+    searchPlaceholder: "Search certificates",
+    clearSearch: "Clear search",
+    noResults: "No certificates match your search.",
+    projectsLabel: "Projects",
+    contactShort: "Contact",
+    edition: "@lamia.alrashedi edition",
+    footerCenter: "Generative AI • Cybersecurity",
   },
   ar: {
     nav: {
@@ -333,5 +381,34 @@ export const ui = {
     contactTitle: "تواصل معي",
     contactText: "يسعدني التواصل وتبادل الأفكار حول الذكاء الاصطناعي والأمن السيبراني.",
     linkedinButton: "تواصل عبر LinkedIn",
+    readMore: "اقرأ المزيد…",
+    heroSubtitle: "الذكاء الاصطناعي التوليدي — الأمن السيبراني",
+    viewCertificates: "عرض الشهادات",
+    glow: "التوهج",
+    glowToggle: "توهج الخلفية المتحرك",
+    online: "متصلة الآن…",
+    openLinkedin: "فتح ملف LinkedIn",
+    interestsLabel: "الاهتمامات",
+    more: "المزيد…",
+    less: "أقل",
+    newMessage: "رسالة جديدة من لمياء",
+    like: "إعجاب",
+    analyzing: "تحليل المهارات…",
+    waveToggle: "حركة الموجة",
+    pageProgress: "تقدّم الصفحة",
+    today: "اليوم",
+    details: "التفاصيل",
+    hideDetails: "إخفاء التفاصيل",
+    certificatesLabel: "الشهادات",
+    viewAll: "عرض الكل",
+    hideAll: "إخفاء المعرض",
+    allCertificates: "كل الشهادات",
+    searchPlaceholder: "ابحث في الشهادات",
+    clearSearch: "مسح البحث",
+    noResults: "لا توجد شهادات مطابقة لبحثك.",
+    projectsLabel: "المشاريع",
+    contactShort: "تواصل",
+    edition: "إصدار لمياء الرشيدي",
+    footerCenter: "الذكاء الاصطناعي التوليدي • الأمن السيبراني",
   },
 };
