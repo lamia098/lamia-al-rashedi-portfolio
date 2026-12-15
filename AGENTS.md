@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site content (profile, certificates, projects, tags) lives in `src/data/portfolio.ts`; components read from it. Why: the owner adds certificates and edits projects without touching layout code.
+- Portfolio sections and widgets live in `src/components/portfolio/`; colours, gradients and glass effects are tokens/utilities in `src/styles.css`. Why: one place to restyle.
