@@ -265,3 +265,14 @@
   font-weight: 600;
   letter-spacing: -0.01em;
 }
+
+/* The English name and section headings use the italic, medium-weight serif. */
+[lang="en"] :is(h1, h2) {
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+[lang="en"] h1 {
+  padding-inline: 0.12em;
+}

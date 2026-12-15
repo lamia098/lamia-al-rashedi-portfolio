@@ -29,7 +29,7 @@ export function Navbar() {
               {profile.initials}
             </span>
             <span
-              className={`truncate text-foreground ${lang === "en" ? "font-display text-base font-semibold sm:text-lg" : "font-bold"}`}
+              className={`truncate text-foreground ${lang === "en" ? "font-display text-base font-medium italic sm:text-lg" : "font-bold"}`}
             >
               {pick(profile.name, lang)}
             </span>
