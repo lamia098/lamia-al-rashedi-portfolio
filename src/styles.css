@@ -245,15 +245,23 @@
     opacity: 1;
     transform: none;
   }
-  @media (prefers-reduced-motion: reduce) {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-float {
     animation: none;
   }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* English headings use the display serif; Arabic keeps the sans family. */
+[lang="en"] :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }

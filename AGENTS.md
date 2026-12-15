@@ -32,3 +32,5 @@ use the editor.
 ## Project rules
 - Site content (profile, certificates, projects, tags) lives in `src/data/portfolio.ts`; components read from it. Why: the owner adds certificates and edits projects without touching layout code.
 - Portfolio sections and widgets live in `src/components/portfolio/`; colours, gradients and glass effects are tokens/utilities in `src/styles.css`. Why: one place to restyle.
+- Every visible string comes from `src/data/portfolio.ts` as `{ en, ar }` (content) or the `ui` object (interface wording), read through `useLanguage()` / `pick()`; never hard-code text in components. Why: the site switches language at runtime.
+- The server renders the default language; the saved language is applied in an effect in `LanguageContext.tsx`, which also sets `lang`/`dir` on `<html>`. Why: avoids hydration mismatches.

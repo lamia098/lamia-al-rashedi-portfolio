@@ -2,16 +2,19 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Award, Maximize2, X } from "lucide-react";
 import { useState } from "react";
 
-import type { Certificate } from "@/data/portfolio";
+import { pick, type Certificate } from "@/data/portfolio";
 
+import { useLanguage } from "./LanguageContext";
 import { Reveal } from "./Reveal";
 
 function CertificateArt({ certificate, large = false }: { certificate: Certificate; large?: boolean }) {
+  const { lang, t } = useLanguage();
+  const title = pick(certificate.title, lang);
   if (certificate.image) {
     return (
       <img
         src={certificate.image}
-        alt={certificate.title}
+        alt={title}
         loading="lazy"
         className={large ? "max-h-[85vh] w-auto max-w-full object-contain" : "h-full w-full object-cover"}
       />
@@ -27,15 +30,18 @@ function CertificateArt({ certificate, large = false }: { certificate: Certifica
         <Award className="size-7" />
       </span>
       <p className={`font-bold text-rose-deep ${large ? "text-3xl sm:text-4xl" : "text-xl"}`}>
-        {certificate.title}
+        {title}
       </p>
-      <p className="font-display text-sm italic text-rose-mauve">Certificate coming soon</p>
+      {lang === "ar" && (
+        <p className="font-display text-sm italic text-rose-mauve">{t.comingSoon}</p>
+      )}
     </div>
   );
 }
 
 export function CertificateGallery({ certificates }: { certificates: Certificate[] }) {
   const [active, setActive] = useState<Certificate | null>(null);
+  const { lang, t } = useLanguage();
 
   return (
     <>
@@ -45,7 +51,7 @@ export function CertificateGallery({ certificates }: { certificates: Certificate
             <button
               type="button"
               onClick={() => setActive(certificate)}
-              aria-label={`عرض الشهادة: ${certificate.title}`}
+              aria-label={`${t.viewCertificate}: ${pick(certificate.title, lang)}`}
               className="glass hover-glow group block w-full rounded-lg p-4 text-start"
             >
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-4 border-card shadow-soft outline outline-1 outline-rose-soft/60">
@@ -55,8 +61,10 @@ export function CertificateGallery({ certificates }: { certificates: Certificate
                 </span>
               </div>
               <div className="px-2 pt-4 pb-1">
-                <h3 className="text-lg font-bold text-foreground">{certificate.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{certificate.issuer}</p>
+                <h3 className="text-lg font-bold text-foreground">
+                  {pick(certificate.title, lang)}
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">{pick(certificate.issuer, lang)}</p>
               </div>
             </button>
           </Reveal>
@@ -79,13 +87,15 @@ export function CertificateGallery({ certificates }: { certificates: Certificate
                   <CertificateArt certificate={active} large />
                 </div>
                 <div className="text-center text-primary-foreground">
-                  <Dialog.Title className="text-xl font-bold">{active.title}</Dialog.Title>
-                  <p className="mt-1 text-sm opacity-80">{active.issuer}</p>
+                  <Dialog.Title className="text-xl font-bold">
+                    {pick(active.title, lang)}
+                  </Dialog.Title>
+                  <p className="mt-1 text-sm opacity-80">{pick(active.issuer, lang)}</p>
                 </div>
               </>
             )}
             <Dialog.Close
-              aria-label="إغلاق"
+              aria-label={t.close}
               className="glass absolute end-4 top-4 grid size-11 place-items-center rounded-full text-rose-deep"
             >
               <X className="size-5" />

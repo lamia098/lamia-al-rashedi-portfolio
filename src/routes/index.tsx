@@ -1,26 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpLeft, BrainCircuit, Heart, Mail, ShieldCheck } from "lucide-react";
+import { ArrowUpLeft, ArrowUpRight, BrainCircuit, Heart, Mail, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { CertificateGallery } from "@/components/portfolio/CertificateGallery";
+import { LanguageProvider, useLanguage } from "@/components/portfolio/LanguageContext";
 import { LinkedInIcon } from "@/components/portfolio/LinkedInIcon";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { NeuralBackground } from "@/components/portfolio/NeuralBackground";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { TypingText } from "@/components/portfolio/TypingText";
-import { certificates, interestTags, profile, projects, typingPhrases } from "@/data/portfolio";
+import {
+  certificates,
+  interests,
+  interestTags,
+  pick,
+  profile,
+  projects,
+  typingPhrases,
+} from "@/data/portfolio";
 
+const title = "Lamia Al-Rashedi — Generative AI Specialist";
 const description =
-  "الموقع الشخصي للمياء الرشيدي — متخصصة في الذكاء الاصطناعي التوليدي ومهتمة بالأمن السيبراني.";
+  "Portfolio of Lamia Al-Rashedi, a generative AI specialist with a strong interest in cybersecurity.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "لمياء الرشيدي | Lamia Al-Rashedi" },
+      { title },
       { name: "description", content: description },
-      { property: "og:title", content: "لمياء الرشيدي | Lamia Al-Rashedi" },
+      { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -29,20 +39,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const interests = [
-  {
-    icon: BrainCircuit,
-    en: "Generative AI",
-    ar: "الذكاء الاصطناعي التوليدي",
-    text: "بناء حلول ذكية باستخدام النماذج اللغوية الكبيرة والوكلاء الأذكياء.",
-  },
-  {
-    icon: ShieldCheck,
-    en: "Cybersecurity",
-    ar: "الأمن السيبراني",
-    text: "اهتمام بحماية الأنظمة والبيانات وفهم أساليب الاختراق الأخلاقي.",
-  },
-];
+const interestIcons = { genai: BrainCircuit, security: ShieldCheck };
 
 const primaryButton =
   "bg-gradient-rose inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 font-bold text-primary-foreground shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow";
@@ -76,6 +73,18 @@ function Section({
 
 function Index() {
   return (
+    <LanguageProvider>
+      <Page />
+    </LanguageProvider>
+  );
+}
+
+function Page() {
+  const { lang, t } = useLanguage();
+  const isArabic = lang === "ar";
+  const LinkArrow = isArabic ? ArrowUpLeft : ArrowUpRight;
+
+  return (
     <div id="top" className="relative min-h-screen overflow-x-clip">
       <NeuralBackground />
       <Navbar />
@@ -87,27 +96,40 @@ function Index() {
             <div className="absolute -top-24 start-[-10%] size-[26rem] rounded-full bg-blush opacity-70 blur-3xl" />
             <div className="absolute end-[-10%] bottom-0 size-[24rem] rounded-full bg-rose-soft opacity-30 blur-3xl" />
           </div>
-          <div className="mx-auto max-w-3xl text-center">
+          <div className="mx-auto max-w-4xl text-center">
             <Reveal>
               <p className="glass mx-auto mb-8 inline-block rounded-full px-5 py-2 text-sm font-medium text-rose-deep">
-                مرحباً، أنا
+                {t.greeting}
               </p>
-              <h1 className="text-gradient-rose pb-4 text-6xl leading-[1.25] font-extrabold sm:text-7xl md:text-8xl">
-                {profile.nameAr}
-              </h1>
-              <p
-                dir="ltr"
-                className="mt-2 font-display text-2xl text-foreground/80 italic sm:text-3xl"
+              <h1
+                className={`text-gradient-rose pb-4 leading-[1.25] font-extrabold ${
+                  isArabic
+                    ? "text-6xl sm:text-7xl md:text-8xl"
+                    : "text-[clamp(2rem,10.5vw,3rem)] whitespace-nowrap sm:text-7xl md:text-8xl"
+                }`}
               >
-                {profile.nameEn}
-              </p>
+                {pick(profile.name, lang)}
+              </h1>
+              {isArabic && (
+                <p
+                  dir="ltr"
+                  className="mt-2 font-display text-2xl text-foreground/80 italic sm:text-3xl"
+                >
+                  {profile.nameEn}
+                </p>
+              )}
             </Reveal>
             <Reveal delay={150} className="mt-8">
-              <TypingText phrases={typingPhrases} />
+              <TypingText
+                key={lang}
+                phrases={typingPhrases[lang]}
+                pauseLabel={t.pauseTyping}
+                playLabel={t.playTyping}
+              />
             </Reveal>
             <Reveal delay={300} className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
               <a href="#certificates" className={primaryButton}>
-                شهاداتي
+                {t.certificatesButton}
               </a>
               <a href={profile.linkedin} target="_blank" rel="noreferrer" className={ghostButton}>
                 <LinkedInIcon className="size-4" />
@@ -118,14 +140,14 @@ function Index() {
         </section>
 
         {/* About */}
-        <Section id="about" title="نبذة عني" label="About me">
+        <Section id="about" title={t.sections.about.title} label={t.sections.about.label}>
           <Reveal>
             <div className="glass flex flex-col items-center gap-8 rounded-lg p-8 sm:p-12 md:flex-row md:gap-12">
               <div className="bg-gradient-rose shrink-0 rounded-full p-1 shadow-glow">
                 {profile.avatar ? (
                   <img
                     src={profile.avatar}
-                    alt={profile.nameAr}
+                    alt={pick(profile.name, lang)}
                     loading="lazy"
                     className="size-36 rounded-full border-4 border-card object-cover sm:size-44"
                   />
@@ -136,8 +158,10 @@ function Index() {
                 )}
               </div>
               <div className="text-center md:text-start">
-                <p className="text-xl leading-loose text-foreground sm:text-2xl sm:leading-loose">
-                  {profile.bio}
+                <p
+                  className={`text-xl text-foreground sm:text-2xl ${isArabic ? "leading-loose sm:leading-loose" : "leading-relaxed sm:leading-relaxed"}`}
+                >
+                  {pick(profile.bio, lang)}
                 </p>
                 <p dir="ltr" className="mt-5 font-display text-rose-mauve italic">
                   — {profile.nameEn}
@@ -148,22 +172,38 @@ function Index() {
         </Section>
 
         {/* Interests */}
-        <Section id="interests" title="اهتماماتي" label="Interests">
+        <Section
+          id="interests"
+          title={t.sections.interests.title}
+          label={t.sections.interests.label}
+        >
           <div className="grid gap-6 md:grid-cols-2">
-            {interests.map((item, i) => (
-              <Reveal key={item.en} delay={i * 120}>
-                <article className="glass hover-glow h-full rounded-lg p-8 sm:p-10">
-                  <span className="grid size-16 place-items-center rounded-2xl bg-blush text-rose-deep">
-                    <item.icon className="size-8" strokeWidth={1.5} />
-                  </span>
-                  <p dir="ltr" className="mt-8 text-end font-display text-2xl text-rose-mauve italic">
-                    {item.en}
-                  </p>
-                  <h3 className="mt-1 text-2xl font-extrabold text-foreground">{item.ar}</h3>
-                  <p className="mt-4 leading-relaxed text-muted-foreground">{item.text}</p>
-                </article>
-              </Reveal>
-            ))}
+            {interests.map((item, i) => {
+              const Icon = interestIcons[item.id];
+              return (
+                <Reveal key={item.id} delay={i * 120}>
+                  <article className="glass hover-glow h-full rounded-lg p-8 sm:p-10">
+                    <span className="grid size-16 place-items-center rounded-2xl bg-blush text-rose-deep">
+                      <Icon className="size-8" strokeWidth={1.5} />
+                    </span>
+                    {isArabic && (
+                      <p
+                        dir="ltr"
+                        className="mt-8 text-right font-display text-2xl text-rose-mauve italic"
+                      >
+                        {item.title.en}
+                      </p>
+                    )}
+                    <h3
+                      className={`font-extrabold text-foreground ${isArabic ? "mt-1 text-2xl" : "mt-8 text-3xl"}`}
+                    >
+                      {item.title[lang]}
+                    </h3>
+                    <p className="mt-4 leading-relaxed text-muted-foreground">{item.text[lang]}</p>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
           <Reveal delay={200}>
             <ul dir="ltr" className="mt-10 flex flex-wrap justify-center gap-3">
@@ -181,25 +221,32 @@ function Index() {
         </Section>
 
         {/* Certificates */}
-        <Section id="certificates" title="شهاداتي" label="Certificates">
+        <Section
+          id="certificates"
+          title={t.sections.certificates.title}
+          label={t.sections.certificates.label}
+        >
           <CertificateGallery certificates={certificates} />
         </Section>
 
         {/* Projects */}
-        <Section id="projects" title="مشاريعي" label="Projects">
+        <Section id="projects" title={t.sections.projects.title} label={t.sections.projects.label}>
           <div className="grid gap-6 md:grid-cols-3">
             {projects.map((project, i) => (
               <Reveal key={project.id} delay={i * 100}>
                 <article className="glass hover-glow flex h-full flex-col rounded-lg p-7">
                   <div className="bg-gradient-rose h-1 w-12 rounded-full" />
-                  <h3 className="mt-5 text-xl font-bold text-foreground">{project.title}</h3>
+                  <h3 className="mt-5 text-xl font-bold text-foreground">
+                    {pick(project.title, lang)}
+                  </h3>
                   <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">
-                    {project.description}
+                    {pick(project.description, lang)}
                   </p>
-                  <ul dir="ltr" className="mt-5 flex flex-wrap justify-end gap-2">
+                  <ul className="mt-5 flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                       <li
                         key={tag}
+                        dir="ltr"
                         className="rounded-full bg-blush/70 px-3 py-1 text-xs font-medium text-rose-deep"
                       >
                         {tag}
@@ -210,8 +257,8 @@ function Index() {
                     href={project.link}
                     className="mt-6 inline-flex items-center gap-1.5 self-start rounded-full border border-rose-soft px-5 py-2 text-sm font-bold text-rose-deep transition-colors hover:bg-blush/60"
                   >
-                    عرض المشروع
-                    <ArrowUpLeft className="size-4" />
+                    {t.viewProject}
+                    <LinkArrow className="size-4" />
                   </a>
                 </article>
               </Reveal>
@@ -228,11 +275,11 @@ function Index() {
                 className="absolute -top-20 start-[-5rem] size-64 rounded-full bg-blush opacity-25 blur-3xl"
               />
               <p className="font-display text-sm tracking-[0.25em] uppercase italic opacity-80">
-                Contact
+                {t.contactLabel}
               </p>
-              <h2 className="mt-3 text-3xl font-extrabold sm:text-5xl">تواصل معي</h2>
+              <h2 className="mt-3 text-3xl font-extrabold sm:text-5xl">{t.contactTitle}</h2>
               <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed opacity-90">
-                يسعدني التواصل وتبادل الأفكار حول الذكاء الاصطناعي والأمن السيبراني.
+                {t.contactText}
               </p>
               <a
                 href={profile.linkedin}
@@ -241,7 +288,7 @@ function Index() {
                 className="mt-9 inline-flex items-center justify-center gap-3 rounded-full bg-card px-10 py-4 text-lg font-bold text-rose-deep shadow-soft transition-transform duration-300 hover:-translate-y-0.5"
               >
                 <LinkedInIcon className="size-5" />
-                تواصل عبر LinkedIn
+                {t.linkedinButton}
               </a>
               <p className="mt-7">
                 <a

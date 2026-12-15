@@ -2,7 +2,15 @@ import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
 /** Types and erases each phrase in turn. Stays on the first phrase for reduced motion. */
-export function TypingText({ phrases }: { phrases: string[] }) {
+export function TypingText({
+  phrases,
+  pauseLabel,
+  playLabel,
+}: {
+  phrases: string[];
+  pauseLabel: string;
+  playLabel: string;
+}) {
   const [index, setIndex] = useState(0);
   const [count, setCount] = useState(phrases[0]?.length ?? 0);
   const [deleting, setDeleting] = useState(false);
@@ -46,7 +54,7 @@ export function TypingText({ phrases }: { phrases: string[] }) {
       <button
         type="button"
         onClick={() => setPlaying((p) => !p)}
-        aria-label={playing ? "إيقاف الكتابة المتحركة" : "تشغيل الكتابة المتحركة"}
+        aria-label={playing ? pauseLabel : playLabel}
         className="glass grid size-8 shrink-0 place-items-center rounded-full text-rose-mauve transition-colors hover:text-rose-deep"
       >
         {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}

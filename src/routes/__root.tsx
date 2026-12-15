@@ -81,14 +81,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "لمياء الرشيدي | Lamia Al-Rashedi" },
+      { title: "Lamia Al-Rashedi — Generative AI Specialist" },
       {
         name: "description",
         content:
-          "الموقع الشخصي للمياء الرشيدي — متخصصة في الذكاء الاصطناعي التوليدي ومهتمة بالأمن السيبراني.",
+          "Portfolio of Lamia Al-Rashedi, a generative AI specialist with a strong interest in cybersecurity.",
       },
       { name: "author", content: "Lamia Al-Rashedi" },
-      { property: "og:title", content: "لمياء الرشيدي | Lamia Al-Rashedi" },
+      { property: "og:title", content: "Lamia Al-Rashedi — Generative AI Specialist" },
       {
         property: "og:description",
         content: "Generative AI specialist and cybersecurity enthusiast.",
@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Tajawal:wght@300;400;500;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Tajawal:wght@300;400;500;700;800&display=swap",
       },
     ],
   }),
@@ -118,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="en" dir="ltr">
       <head>
         <HeadContent />
       </head>
