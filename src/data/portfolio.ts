@@ -1,4 +1,4 @@
-import avatarAsset from "@/assets/avatar-l.png.asset.json";
+import avatarAsset from "@/assets/avatar-l2.png.asset.json";
 import cert01 from "@/assets/certificates/01-sdaia-ai-concepts-applications.jpg.asset.json";
 import cert02 from "@/assets/certificates/02-sdaia-ai-fundamentals.jpg.asset.json";
 import cert03 from "@/assets/certificates/03-ejpt-bootcamp-kau-cybersecurity-club.jpg.asset.json";
