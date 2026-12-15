@@ -1,3 +1,21 @@
+import cert01 from "@/assets/certificates/01-sdaia-ai-concepts-applications.jpg.asset.json";
+import cert02 from "@/assets/certificates/02-sdaia-ai-fundamentals.jpg.asset.json";
+import cert03 from "@/assets/certificates/03-ejpt-bootcamp-kau-cybersecurity-club.jpg.asset.json";
+import cert04 from "@/assets/certificates/04-cybersecurity-training-majmaah-university.jpg.asset.json";
+import cert05 from "@/assets/certificates/05-ibm-skillsbuild-eyouth.jpg.asset.json";
+import cert06 from "@/assets/certificates/06-ksu-cursor-n8n-automation-workshop.jpg.asset.json";
+import cert07 from "@/assets/certificates/07-ksu-beyond-ai-workshop.jpg.asset.json";
+import cert08 from "@/assets/certificates/08-masar-nlp-saudi-dialect.jpg.asset.json";
+import cert09 from "@/assets/certificates/09-masar-ai-smart-assistant.jpg.asset.json";
+import cert10 from "@/assets/certificates/10-doroob-data-science-ai.jpg.asset.json";
+import cert11 from "@/assets/certificates/11-seu-ai-in-education.jpg.asset.json";
+import cert12 from "@/assets/certificates/12-rowad-ai-afaq-initiative.jpg.asset.json";
+import cert13 from "@/assets/certificates/13-ksu-ai-career-path-workshop.jpg.asset.json";
+import cert14 from "@/assets/certificates/14-lrnrs-project-management-ai.jpg.asset.json";
+import cert15 from "@/assets/certificates/15-drag-iot-to-orbit.jpg.asset.json";
+import cert16 from "@/assets/certificates/16-full-stack-web-bootcamp.jpg.asset.json";
+import cert17 from "@/assets/certificates/17-git-github-workshop.jpg.asset.json";
+
 // All editable site content lives here. Edit the lists below to update the site.
 // Text that differs per language is written as { en: "...", ar: "..." };
 // a plain string is shown as-is in both languages.
@@ -67,12 +85,110 @@ export type Certificate = {
   image?: string;
 };
 
-// To add a certificate, add one more entry: { id, title, issuer, image }.
+// To add a certificate: upload the image, then add one more entry { id, title, issuer, image }.
+// An entry without an image shows the "coming soon" frame.
 export const certificates: Certificate[] = [
   {
-    id: "coming-soon",
-    title: { en: "Certificate coming soon", ar: "شهادة قريباً" },
-    issuer: { en: "Will be added here soon", ar: "ستُضاف هنا قريباً" },
+    id: "01-sdaia-ai-concepts-applications",
+    title: { en: "AI Concepts and Advanced Applications", ar: "مفاهيم الذكاء الاصطناعي وتطبيقاته المتقدمة" },
+    issuer: { en: "Saudi Data & AI Authority (SDAIA)", ar: "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)" },
+    image: cert01.url,
+  },
+  {
+    id: "02-sdaia-ai-fundamentals",
+    title: { en: "Fundamentals of Artificial Intelligence", ar: "مبادئ الذكاء الاصطناعي" },
+    issuer: { en: "Saudi Data & AI Authority (SDAIA)", ar: "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)" },
+    image: cert02.url,
+  },
+  {
+    id: "03-ejpt-bootcamp-kau-cybersecurity-club",
+    title: { en: "eJPT Bootcamp", ar: "معسكر eJPT" },
+    issuer: { en: "Cybersecurity Club, King Abdulaziz University", ar: "نادي الأمن السيبراني، جامعة الملك عبدالعزيز" },
+    image: cert03.url,
+  },
+  {
+    id: "04-cybersecurity-training-majmaah-university",
+    title: { en: "Cybersecurity Training", ar: "تدريب في الأمن السيبراني" },
+    issuer: { en: "Cyber Security Department, Majmaah University", ar: "إدارة الأمن السيبراني، جامعة المجمعة" },
+    image: cert04.url,
+  },
+  {
+    id: "05-ibm-skillsbuild-eyouth",
+    title: { en: "IBM SkillsBuild Program", ar: "برنامج IBM SkillsBuild" },
+    issuer: { en: "IBM SkillsBuild & eYouth", ar: "IBM SkillsBuild و eYouth" },
+    image: cert05.url,
+  },
+  {
+    id: "06-ksu-cursor-n8n-automation-workshop",
+    title: { en: "Smart Automation of Work and Tasks with Cursor & N8N", ar: "الأتمتة الذكية للأعمال والمهام باستخدام Cursor و N8N" },
+    issuer: { en: "AI Center of Advanced Studies (Thakaa), King Saud University", ar: "مركز الدراسات المتقدمة في الذكاء الاصطناعي (ذكاء)، جامعة الملك سعود" },
+    image: cert06.url,
+  },
+  {
+    id: "07-ksu-beyond-ai-workshop",
+    title: { en: "Effective Use of AI in Academic and Professional Settings", ar: "الاستخدام الفعّال للذكاء الاصطناعي في البيئات الأكاديمية والمهنية" },
+    issuer: { en: "Beyond AI Initiative, King Saud University", ar: "مبادرة Beyond AI، جامعة الملك سعود" },
+    image: cert07.url,
+  },
+  {
+    id: "08-masar-nlp-saudi-dialect",
+    title: { en: "Introduction to NLP for the Saudi Dialect and Its Applications", ar: "مدخل إلى معالجة اللغة الطبيعية للهجة السعودية (NLP) وتطبيقاتها" },
+    issuer: { en: "Masar Volunteer Initiative", ar: "مبادرة مسار التطوعية" },
+    image: cert08.url,
+  },
+  {
+    id: "09-masar-ai-smart-assistant",
+    title: { en: "Building a Smart Assistant with AI", ar: "بناء مساعد ذكي باستخدام الذكاء الاصطناعي" },
+    issuer: { en: "Masar Volunteer Initiative", ar: "مبادرة مسار التطوعية" },
+    image: cert09.url,
+  },
+  {
+    id: "10-doroob-data-science-ai",
+    title: { en: "The Importance of Data Science and Artificial Intelligence", ar: "أهمية علوم البيانات والذكاء الاصطناعي" },
+    issuer: { en: "Doroob & Monsha'at Academy", ar: "دروب وأكاديمية منشآت" },
+    image: cert10.url,
+  },
+  {
+    id: "11-seu-ai-in-education",
+    title: { en: "AI in Education", ar: "الذكاء الاصطناعي في التعليم" },
+    issuer: { en: "Research & Studies Institute, Saudi Electronic University", ar: "معهد البحوث والدراسات، الجامعة السعودية الإلكترونية" },
+    image: cert11.url,
+  },
+  {
+    id: "12-rowad-ai-afaq-initiative",
+    title: { en: "Afaq AI Initiative — Second Cohort", ar: "مبادرة آفاق للذكاء الاصطناعي — الدفعة الثانية" },
+    issuer: { en: "AI Pioneers Team, with eYouth & IBM SkillsBuild", ar: "فريق رواد الذكاء الاصطناعي، بالتعاون مع eYouth و IBM SkillsBuild" },
+    image: cert12.url,
+  },
+  {
+    id: "13-ksu-ai-career-path-workshop",
+    title: { en: "AI and a Smart Career Path", ar: "ذكاء اصطناعي ومسار مهني ذكي" },
+    issuer: { en: "College of Education, King Saud University", ar: "كلية التربية، جامعة الملك سعود" },
+    image: cert13.url,
+  },
+  {
+    id: "14-lrnrs-project-management-ai",
+    title: { en: "Modern Project Management & AI Application", ar: "إدارة المشاريع الحديثة وتطبيقات الذكاء الاصطناعي" },
+    issuer: { en: "Lrnrs Academy", ar: "أكاديمية Lrnrs" },
+    image: cert14.url,
+  },
+  {
+    id: "15-drag-iot-to-orbit",
+    title: { en: "From IoT to Orbit: Connected Systems Across Air, Sea & Space", ar: "من إنترنت الأشياء إلى المدار: أنظمة متصلة جواً وبحراً وفضاءً" },
+    issuer: { en: "DRAG (Drone and Robotics Aziz Group), King Abdulaziz University", ar: "مجموعة دراق، جامعة الملك عبدالعزيز" },
+    image: cert15.url,
+  },
+  {
+    id: "16-full-stack-web-bootcamp",
+    title: { en: "Full-Stack Web Development Bootcamp", ar: "معسكر تطوير الويب المتكامل" },
+    issuer: { en: "Programming Club, Faculty of Computing and Information Technology", ar: "نادي البرمجة، كلية الحاسبات وتقنية المعلومات" },
+    image: cert16.url,
+  },
+  {
+    id: "17-git-github-workshop",
+    title: { en: "Git & GitHub Fundamentals", ar: "أساسيات Git و GitHub" },
+    issuer: { en: "Programming Club, Faculty of Computing and Information Technology", ar: "نادي البرمجة، كلية الحاسبات وتقنية المعلومات" },
+    image: cert17.url,
   },
 ];
 

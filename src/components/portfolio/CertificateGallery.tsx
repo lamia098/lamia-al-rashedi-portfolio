@@ -16,7 +16,11 @@ function CertificateArt({ certificate, large = false }: { certificate: Certifica
         src={certificate.image}
         alt={title}
         loading="lazy"
-        className={large ? "max-h-[85vh] w-auto max-w-full object-contain" : "h-full w-full object-cover"}
+        className={
+          large
+            ? "max-h-[76vh] w-auto max-w-full bg-card object-contain"
+            : "h-full w-full bg-card object-contain"
+        }
       />
     );
   }
@@ -54,7 +58,7 @@ export function CertificateGallery({ certificates }: { certificates: Certificate
               aria-label={`${t.viewCertificate}: ${pick(certificate.title, lang)}`}
               className="glass hover-glow group block w-full rounded-lg p-4 text-start"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-4 border-card shadow-soft outline outline-1 outline-rose-soft/60">
+              <div className="relative aspect-[7/5] overflow-hidden bg-card rounded-2xl border-4 border-card shadow-soft outline outline-1 outline-rose-soft/60">
                 <CertificateArt certificate={certificate} />
                 <span className="glass absolute end-3 top-3 grid size-9 place-items-center rounded-full text-rose-deep opacity-80 transition-opacity group-hover:opacity-100">
                   <Maximize2 className="size-4" />
