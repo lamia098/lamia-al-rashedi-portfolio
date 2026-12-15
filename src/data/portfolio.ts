@@ -1,3 +1,4 @@
+import avatarAsset from "@/assets/avatar-l.png.asset.json";
 import cert01 from "@/assets/certificates/01-sdaia-ai-concepts-applications.jpg.asset.json";
 import cert02 from "@/assets/certificates/02-sdaia-ai-fundamentals.jpg.asset.json";
 import cert03 from "@/assets/certificates/03-ejpt-bootcamp-kau-cybersecurity-club.jpg.asset.json";
@@ -33,8 +34,8 @@ export const profile = {
   name: { en: "Lamia Al-Rashedi", ar: "لمياء الرشيدي" },
   nameEn: "Lamia Al-Rashedi",
   initials: "LR",
-  // Set to an image URL to replace the initials avatar.
-  avatar: null as string | null,
+  // Avatar image; set to null to show the initials circle instead.
+  avatar: avatarAsset.url as string | null,
   bio: {
     en: "Generative AI specialist passionate about building intelligent solutions, with a strong interest in cybersecurity.",
     ar: "متخصصة في الذكاء الاصطناعي التوليدي (GenAI)، شغوفة ببناء حلول ذكية، ومهتمة بمجال الأمن السيبراني.",
@@ -48,6 +49,41 @@ export const typingPhrases: Record<Lang, string[]> = {
   en: ["Generative AI Specialist", "AI Engineer", "Cybersecurity Enthusiast"],
   ar: ["متخصصة في الذكاء الاصطناعي التوليدي", "مهندسة ذكاء اصطناعي", "مهتمة بالأمن السيبراني"],
 };
+
+export type Experience = {
+  id: string;
+  role: Localized;
+  organization: Localized;
+  dates: Localized;
+  bullets: Record<Lang, string[]>;
+  tags: string[];
+};
+
+// To add a job or training: add one more entry here; the newest goes first.
+export const experience: Experience[] = [
+  {
+    id: "majmaah-cybersecurity-trainee",
+    role: { en: "Cybersecurity Trainee", ar: "متدربة أمن سيبراني" },
+    organization: {
+      en: "Cybersecurity Department, Majmaah University",
+      ar: "إدارة الأمن السيبراني، جامعة المجمعة",
+    },
+    dates: { en: "June 2026 – August 2026", ar: "يونيو 2026 – أغسطس 2026" },
+    bullets: {
+      en: [
+        "Monitored email security and threats using Microsoft Defender and the Microsoft 365 Security portal.",
+        "Investigated and verified user accounts and activity in Microsoft Entra ID with Global Reader privileges.",
+        "Reviewed user risk scores and security policies to support the security team.",
+      ],
+      ar: [
+        "مراقبة أمن البريد الإلكتروني والتهديدات باستخدام Microsoft Defender وبوابة Microsoft 365 Security.",
+        "التحقق من حسابات المستخدمين ونشاطهم عبر Microsoft Entra ID بصلاحية Global Reader.",
+        "مراجعة مؤشرات المخاطر وسياسات الأمان لدعم فريق الأمن السيبراني.",
+      ],
+    },
+    tags: ["Microsoft Defender", "Microsoft 365", "Entra ID", "Email Security"],
+  },
+];
 
 export const interests = [
   {
@@ -235,6 +271,7 @@ export const ui = {
   en: {
     nav: {
       about: "About",
+      experience: "Experience",
       interests: "Interests",
       certificates: "Certificates",
       projects: "Projects",
@@ -250,6 +287,7 @@ export const ui = {
     playTyping: "Play typing animation",
     sections: {
       about: { title: "About Me", label: "Who I am" },
+      experience: { title: "Experience", label: "Where I've worked" },
       interests: { title: "My Interests", label: "What I love" },
       certificates: { title: "My Certificates", label: "Achievements" },
       projects: { title: "My Projects", label: "Selected work" },
@@ -266,6 +304,7 @@ export const ui = {
   ar: {
     nav: {
       about: "نبذة عني",
+      experience: "الخبرات",
       interests: "اهتماماتي",
       certificates: "شهاداتي",
       projects: "مشاريعي",
@@ -281,6 +320,7 @@ export const ui = {
     playTyping: "تشغيل الكتابة المتحركة",
     sections: {
       about: { title: "نبذة عني", label: "About me" },
+      experience: { title: "الخبرات", label: "Experience" },
       interests: { title: "اهتماماتي", label: "Interests" },
       certificates: { title: "شهاداتي", label: "Certificates" },
       projects: { title: "مشاريعي", label: "Projects" },

@@ -11,6 +11,7 @@ import { Reveal } from "@/components/portfolio/Reveal";
 import { TypingText } from "@/components/portfolio/TypingText";
 import {
   certificates,
+  experience,
   interests,
   interestTags,
   pick,
@@ -149,6 +150,8 @@ function Page() {
                     src={profile.avatar}
                     alt={pick(profile.name, lang)}
                     loading="lazy"
+                    width={176}
+                    height={176}
                     className="size-36 rounded-full border-4 border-card object-cover sm:size-44"
                   />
                 ) : (
@@ -169,6 +172,68 @@ function Page() {
               </div>
             </div>
           </Reveal>
+        </Section>
+
+        {/* Experience */}
+        <Section
+          id="experience"
+          title={t.sections.experience.title}
+          label={t.sections.experience.label}
+        >
+          <div className="relative mx-auto max-w-3xl">
+            <div
+              aria-hidden
+              className="absolute inset-y-0 start-[0.6875rem] w-px bg-rose-soft/60"
+            />
+            <ol>
+              {experience.map((item, i) => (
+                <li key={item.id} className="relative ps-10 pb-8 last:pb-0 sm:ps-14">
+                  <span
+                    aria-hidden
+                    className="bg-gradient-rose absolute start-0 top-9 size-6 rounded-full border-4 border-card shadow-glow"
+                  />
+                  <Reveal delay={i * 120}>
+                    <article className="glass hover-glow rounded-lg p-7 sm:p-9">
+                      <p className="inline-block rounded-full bg-blush/70 px-4 py-1 text-xs font-bold text-rose-deep">
+                        {pick(item.dates, lang)}
+                      </p>
+                      <h3 className="mt-4 text-2xl font-extrabold text-foreground">
+                        {pick(item.role, lang)}
+                      </h3>
+                      <p className="mt-1 font-medium text-rose-mauve">
+                        {pick(item.organization, lang)}
+                      </p>
+                      <ul className="mt-5 space-y-3">
+                        {item.bullets[lang].map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="flex gap-3 leading-relaxed text-muted-foreground"
+                          >
+                            <span
+                              aria-hidden
+                              className="mt-2.5 size-1.5 shrink-0 rounded-full bg-rose-soft"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <ul className="mt-6 flex flex-wrap gap-2">
+                        {item.tags.map((tag) => (
+                          <li
+                            key={tag}
+                            dir="ltr"
+                            className="rounded-full bg-blush/70 px-3 py-1 text-xs font-medium text-rose-deep"
+                          >
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
         </Section>
 
         {/* Interests */}

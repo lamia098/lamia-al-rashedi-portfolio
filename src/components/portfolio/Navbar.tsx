@@ -11,6 +11,7 @@ export function Navbar() {
 
   const links = [
     { href: "#about", label: t.nav.about },
+    { href: "#experience", label: t.nav.experience },
     { href: "#interests", label: t.nav.interests },
     { href: "#certificates", label: t.nav.certificates },
     { href: "#projects", label: t.nav.projects },
@@ -25,9 +26,21 @@ export function Navbar() {
       >
         <div className="flex items-center justify-between gap-2 sm:gap-4">
           <a href="#top" className="flex min-w-0 items-center gap-2.5">
-            <span className="bg-gradient-rose hidden size-9 shrink-0 min-[380px]:grid place-items-center rounded-full font-display text-sm font-semibold text-primary-foreground">
-              {profile.initials}
-            </span>
+            {profile.avatar ? (
+              <span className="bg-gradient-rose hidden size-9 shrink-0 rounded-full p-0.5 min-[380px]:block">
+                <img
+                  src={profile.avatar}
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="size-full rounded-full object-cover"
+                />
+              </span>
+            ) : (
+              <span className="bg-gradient-rose hidden size-9 shrink-0 min-[380px]:grid place-items-center rounded-full font-display text-sm font-semibold text-primary-foreground">
+                {profile.initials}
+              </span>
+            )}
             <span
               className={`truncate text-foreground ${lang === "en" ? "font-display text-base font-medium italic sm:text-lg" : "font-bold"}`}
             >
