@@ -1,44 +1,30 @@
-# Lamia Al-Rashedi Portfolio
+# Lamia Al-Rashedi — Portfolio | لمياء الرشيدي
 
-Build a personal portfolio website for "Lamia Al-Rashedi | لمياء الرشيدي".
-Arabic is the primary language (RTL layout), with her English name shown alongside. Use "IBM Plex Sans Arabic" or "Tajawal" for Arabic and "Playfair Display" for English headings.
+![Lamia Al-Rashedi](public/og.jpg)
 
-DESIGN STYLE (calm, cool, elegant — NOT retro, NOT pixel art):
-- Soft glassmorphism + minimal editorial feel, lots of white space, rounded corners (24px), subtle shadows.
-- Color palette (dusty rose gradient, calm and cool): Deep rose #8E3B5F, Mauve rose #B5657F, Soft rose #D99AAE, Blush #F2D4DE, Background cream-pink #FCF5F7, Text #3A2530.
-- Smooth gradients from deep rose to blush on hero, buttons and section dividers.
-- Background: a very subtle animated "neural network" of soft pink dots and thin connecting lines slowly moving (low opacity, must not distract).
-- Gentle fade-up animations on scroll, soft hover glow on cards. No harsh or neon colors.
-- Fully responsive (great on mobile).
+**Live site:** https://lamia-alrashedi.lovable.app/
 
-SECTIONS:
-1. Hero: Large name "لمياء الرشيدي" with "Lamia Al-Rashedi" below it, subtitle with typing animation cycling: "Generative AI" → "ذكاء اصطناعي توليدي" → "Cybersecurity Enthusiast". Two buttons: "شهاداتي" (scrolls to certificates) and "LinkedIn".
-2. About me (نبذة عني): A glass card with a short bio: متخصصة في الذكاء الاصطناعي التوليدي (GenAI)، شغوفة ببناء حلول ذكية، ومهتمة بمجال الأمن السيبراني. Include a placeholder circular avatar with initials "LR" that can be replaced later.
-3. Interests (اهتماماتي): Two large elegant cards with soft icons: "Generative AI — الذكاء الاصطناعي التوليدي" and "Cybersecurity — الأمن السيبراني". Plus small floating tags: LLMs, Prompt Engineering, AI Agents, Machine Learning, Ethical Hacking, Data Privacy.
-4. Certificates (شهاداتي): A gallery grid of elegant framed certificate cards (image, title, issuer). Use 1 placeholder card for now saying "شهادة قريباً". Clicking a certificate opens it full-screen in a lightbox. Make it easy to add more certificates later.
-5. Projects (مشاريعي): 3 placeholder project cards (title, short description, tags, link button) that can be edited later.
-6. Contact (تواصل معي): A soft gradient section with a big LinkedIn button linking to https://www.linkedin.com/in/lamia-alrashedi-160981381 and an email placeholder.
-7. Footer: "© 2026 Lamia Al-Rashedi" with a small rose-colored heart.
+Personal portfolio of Lamia Al-Rashedi, a Generative AI student at Prince Musaed bin Abdulrahman University (PMAU) with hands-on cybersecurity training.
 
-Add a sticky glass navbar with links to all sections and smooth scrolling.
+موقعي الشخصي يجمع أعمالي ومشاريعي ومهاراتي وشهاداتي في مكان واحد.
 
-This project was built with [Lovable](https://lovable.dev).
+## Features
 
-## Build with Lovable
+- Bilingual: English and Arabic (RTL) with a one-click switch
+- Soft mauve and pink glass design (#976d7c, #ffd4ec) with a floral header
+- About, skills, experience and interests
+- Projects: **Brainify** (AI platform for marketing content) and **Mello's Space** (interactive AI experience)
+- Animated certificate gallery with search and a full-screen viewer
+- **Notes board:** visitors leave a note on a sticker, shown to everyone (Supabase)
+- **Private message:** sent straight to my email, never shown publicly
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/fada0166-9e0f-4ad8-a8ec-5e88b5484a00).
+## Built with
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- TanStack Start + Vite, hosted on Lovable
+- HTML, CSS and vanilla JavaScript for the portfolio page (`public/portfolio.html`)
+- Supabase (Postgres with row-level security) for the notes board
 
-## Development
+## Contact
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+- LinkedIn: https://www.linkedin.com/in/lamia-alrashedi-160981381
+- GitHub: https://github.com/lamia098
