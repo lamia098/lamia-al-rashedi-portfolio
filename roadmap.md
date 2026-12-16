@@ -1,3 +1,3 @@
 # Roadmap
-- [x] Add certificates 01–10 to the gallery (images, titles, issuers in English and Arabic)
-- [x] Add certificates 11–17 to the gallery
+- [ ] Dark monochrome glass-dashboard redesign (bento grid, top bar with certificate search, hero, widgets, gallery, projects, footer)
+- [ ] New bio (EN/AR) in the message bubble, short line in the "Analyzing skills" card, 3 stat chips in the hero

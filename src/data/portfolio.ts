@@ -39,13 +39,25 @@ export const profile = {
   // Avatar image; set to null to show the initials circle instead.
   avatar: avatarAsset.url as string | null,
   bio: {
-    en: "Generative AI specialist passionate about building intelligent solutions, with a strong interest in cybersecurity.",
-    ar: "متخصصة في الذكاء الاصطناعي التوليدي (GenAI)، شغوفة ببناء حلول ذكية، ومهتمة بمجال الأمن السيبراني.",
+    en: "I'm a Generative AI student who is genuinely passionate about building intelligent things that make a real difference. Through my university projects I've turned ideas into working AI solutions — from LLM-powered assistants to automation workflows — and every project made me hungrier to learn more. My hands-on training in the Cybersecurity Department at Majmaah University showed me how AI and security meet in the real world, and I'm driven to grow at exactly that intersection.",
+    ar: "طالبة ذكاء اصطناعي توليدي، شغوفة ببناء حلول ذكية تصنع فرقًا حقيقيًا. حوّلت أفكاري في مشاريعي الجامعية إلى حلول ذكاء اصطناعي عملية، من مساعدات ذكية تعتمد على النماذج اللغوية إلى أتمتة سير العمل، وكل مشروع زادني شغفًا للتعلّم أكثر. وتدريبي العملي في إدارة الأمن السيبراني بجامعة المجمعة عرّفني كيف يلتقي الذكاء الاصطناعي بالأمن في الواقع، وطموحي أن أتميّز في هذا المجال.",
+  },
+  // Short line typed out in the "Analyzing skills" card.
+  skillsLine: {
+    en: "Passionate • University AI projects • Hands-on cybersecurity training",
+    ar: "شغف • مشاريع جامعية في الذكاء الاصطناعي • تدريب عملي في الأمن السيبراني",
   },
   linkedin: "https://www.linkedin.com/in/lamia-alrashedi-160981381",
   // Placeholder: replace with the real address.
   email: "your.email@example.com",
 };
+
+// Small chips shown in the hero.
+export const heroStats: Localized[] = [
+  { en: "17+ Certificates", ar: "+17 شهادة" },
+  { en: "University AI Projects", ar: "مشاريع جامعية" },
+  { en: "Cybersecurity Training", ar: "تدريب في الأمن السيبراني" },
+];
 
 export const typingPhrases: Record<Lang, string[]> = {
   en: ["Generative AI Specialist", "AI Engineer", "Cybersecurity Enthusiast"],
