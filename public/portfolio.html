@@ -289,7 +289,7 @@ h2{margin:6px 0 0;font:italic 400 clamp(28px,3.4vw,40px)/1.1 "Playfair Display",
 <section class="card s3 rv" id="certificates">
   <div class="lbl" data-en="Learning never stops" data-ar="التعلّم لا يتوقف">Learning never stops</div>
   <h2 data-en="Certificates" data-ar="الشهادات">Certificates</h2>
-  <div class="mq" id="mq"><div class="mrow" id="mr1"></div><div class="mrow rev" id="mr2"></div></div>
+  <div class="mq" id="mq"><div class="mrow" id="mr1"></div></div>
   <div class="gal" id="gal" hidden></div>
   <p class="empty" id="none" hidden data-en="No certificate matches your search." data-ar="لا توجد شهادة تطابق البحث."></p>
 </section>
@@ -432,7 +432,7 @@ h2{color:#5e3549}
 /* certificates marquee */
 .mq{margin:22px -24px 0;display:grid;gap:18px;direction:ltr;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);overflow:hidden;padding:8px 0 14px}
 .mq[hidden],.gal[hidden]{display:none}
-.mt{display:flex;gap:18px;width:max-content;animation:mq 70s linear infinite}
+.mt{display:flex;gap:18px;width:max-content;animation:mq 110s linear infinite}
 .mrow.rev .mt{animation-direction:reverse;animation-duration:80s}
 .mq:hover .mt{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(calc(-50% - 9px))}}
@@ -473,6 +473,12 @@ nav{background:rgba(125,88,104,.55);border-bottom:1px solid rgba(255,212,236,.25
 .cta:hover{background:linear-gradient(180deg,#a97f8f,#976d7c)}
 footer.card{color:#5e3549}
 </style>
+<style id="v4">
+#ints{gap:10px}
+#ints li{margin-inline-start:0;padding:8px 16px;padding-inline-start:12px;gap:12px;min-height:50px}
+#ints .ic{position:static;margin:0;width:34px;height:34px;flex:none;filter:drop-shadow(0 2px 3px rgba(151,109,124,.22))}
+#ints .ic svg text{font-size:22px}
+</style>
 <script>window.SB_CFG={url:'https://ytoyfcupikczebkqczyj.supabase.co',key:'sb_publishable_A9VtMUjuWh939jOoCXkr7w_MBTYbAo5'}</script>
 <script>
 {
@@ -509,9 +515,8 @@ function gal(){const q=$('#q').value.trim().toLowerCase();shown=C.map((_,i)=>i).
 $('#gal').innerHTML=shown.map(i=>`<button class="gc" data-i="${i}"><img loading="lazy" src="${src(i)}" alt=""><b>${esc(C[i][L=='en'?0:1])}</b><span>${esc(C[i][L=='en'?2:3])}</span></button>`).join('');
 $('#none').hidden=shown.length>0;
 const card=i=>`<button class="mc" data-i="${i}"><span class="mi"><img src="${src(i)}" alt="" decoding="async"></span><b>${esc(C[i][L=='en'?0:1])}</b><span>${esc(C[i][L=='en'?2:3])}</span></button>`;
-const all=C.map((_,i)=>i),h=Math.ceil(all.length/2),r1=all.slice(0,h),r2=all.slice(h);
-$('#mr1').innerHTML='<div class="mt">'+r1.map(card).join('')+r1.map(card).join('')+'</div>';
-$('#mr2').innerHTML='<div class="mt">'+r2.map(card).join('')+r2.map(card).join('')+'</div>';
+const all=C.map((_,i)=>i);
+$('#mr1').innerHTML='<div class="mt">'+all.map(card).join('')+all.map(card).join('')+'</div>';
 $('#mq').hidden=!!q;$('#gal').hidden=!q}
 function render(){document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
 document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[L]);
