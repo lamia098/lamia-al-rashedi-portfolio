@@ -607,13 +607,13 @@ else (async()=>{const tm=setTimeout(()=>{if(state=='load'){state='off';drawBoard
  try{const u=await claude.use('user');if(u){owner=!!(await u.isOwner());const w=await u.can('data.write');if(w===false)$('#wo').textContent=W[L].ro}}catch(e){}
  db.collection('notes').orderBy('t','desc').limit(80).onSnapshot(sn=>{if(!sn.metadata.fromCache){clearTimeout(tm)}state='on';notes=sn.docs.map(d=>({id:d.id,...d.data()})).filter(n=>typeof n.m=='string');drawBoard()},()=>{clearTimeout(tm);state='off';drawBoard()});
 })();
-const PW={en:{ok:"Sent! Your message reached Lamia privately ♡",err:"Couldn't send it — please try again, or email lamia16160@gmail.com.",off:"Sending isn't available here. Please email lamia16160@gmail.com."},ar:{ok:"تم! وصلت رسالتك للمياء بشكل خاص ♡",err:"ما قدرنا نرسلها، حاول مرة ثانية أو راسلني على lamia16160@gmail.com.",off:"الإرسال ما يشتغل هنا. راسلني على lamia16160@gmail.com."}};
+const PW={en:{ok:"Your email app is opening with your message — just press send ♡",err:"Couldn't send it — please try again, or email lamia16160@gmail.com.",off:"Sending isn't available here. Please email lamia16160@gmail.com."},ar:{ok:"ينفتح لك برنامج الإيميل ورسالتك جاهزة، اضغط إرسال وتوصلني ♡",err:"ما قدرنا نرسلها، حاول مرة ثانية أو راسلني على lamia16160@gmail.com.",off:"الإرسال ما يشتغل هنا. راسلني على lamia16160@gmail.com."}};
 $('#pf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pmsg').value.trim();if(!m||$('#phon').value)return;
  if(!SB){$('#pok').textContent=PW[L].off;return}
  $('#psend').disabled=true;$('#pok').textContent='';
  const pd={name:$('#pn').value.trim().slice(0,60),email:$('#pe').value.trim().slice(0,120),message:m.slice(0,3000)};
  try{const r=await fetch(SB.url+'/rest/v1/private_messages',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(pd)});if(!r.ok)throw 0;
-  try{fetch('https://formsubmit.co/ajax/lamia16160@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:pd.name||'—',email:pd.email||'—',message:pd.message,_subject:'رسالة خاصة من موقعك | Private message from your website',_template:'box',_captcha:'false'})}).catch(()=>{})}catch(x){}
+  try{const sub=L=='en'?'Private message from your website':'رسالة خاصة من موقعك';const body=pd.message+'\n\n— '+(pd.name||(L=='en'?'Visitor':'زائر'))+(pd.email?' ('+pd.email+')':'');const ml=document.createElement('a');ml.target='_top';ml.href='mailto:lamia16160@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);document.body.append(ml);ml.click();ml.remove()}catch(x){}
   $('#pmsg').value='';$('#pn').value='';$('#pe').value='';$('#pok').textContent=PW[L].ok}
  catch(err){$('#pok').textContent=PW[L].err}
  $('#psend').disabled=false});
