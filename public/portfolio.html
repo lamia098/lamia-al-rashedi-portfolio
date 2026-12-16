@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lamia Al-Rashedi</title>
+<meta name="claude:search" content="A dark monochrome personal portfolio built as a grid of frosted-glass widget cards, like a phone home screen. Visitors read a bio, an experience timeline, interests and browse a gallery of certificates that open full screen. It switches between English and Arabic. Also known as a personal website, CV page or bento portfolio.">
+<link rel="icon" href="/favicon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--pk:#e27aa3;--bg:#0a0a0a;--card:rgba(24,24,24,.72);--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.28);--ink:#f2f2f2;--mute:#9a9a9a;--dim:#5e5e5e;--r:28px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+[dir=rtl] body{font-family:Tajawal,Manrope,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.it{font-family:"Playfair Display",serif;font-style:italic;font-weight:400}
+h2{margin:6px 0 0;font:italic 400 clamp(28px,3.4vw,40px)/1.1 "Playfair Display",serif}
+[dir=rtl] h2{font:700 clamp(26px,3.4vw,38px)/1.2 Tajawal,sans-serif}
+.lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+[dir=rtl] .lbl{letter-spacing:0;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 30% 0%,#2a2a2a 0,transparent 55%),var(--bg)}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:drift 28s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:46vw;height:46vw;left:-10vw;top:20vh;background:#3a3a3a}
+.bg i:nth-child(2){width:38vw;height:38vw;right:-8vw;top:-6vh;background:#2c2c2c;animation-duration:34s}
+.bg i:nth-child(3){width:30vw;height:30vw;right:10vw;bottom:-10vh;background:#444;animation-duration:22s}
+.bg.off i{opacity:0}
+.bg b{position:absolute;right:-2vw;bottom:-14vh;font:italic 400 70vh/1 "Playfair Display",serif;color:var(--pk);opacity:.05;user-select:none}
+@keyframes drift{to{transform:translate(8vw,-6vh) scale(1.15)}}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:16px clamp(16px,4vw,48px);backdrop-filter:blur(18px);background:rgba(10,10,10,.55);border-bottom:1px solid rgba(255,255,255,.05)}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:50%;background:#000;border:1.5px solid var(--pk);box-shadow:0 0 14px rgba(226,122,163,.2)}
+.links{display:flex;gap:22px;margin-inline:auto;flex-wrap:wrap}
+.links a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:color .2s}
+[dir=rtl] .links a{letter-spacing:0;font-size:14px}
+.links a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);backdrop-filter:blur(10px);transition:border-color .2s,background .2s}
+.pill:hover{border-color:var(--line2);background:rgba(255,255,255,.08)}
+.search{width:200px}.search input{all:unset;font-size:14px;width:100%}
+.lang{padding:3px;gap:0}.lang button{border:0;background:none;height:32px;padding:0 12px;border-radius:99px;font-size:13px;color:var(--mute)}
+.lang button.on{background:#f2f2f2;color:#111}
+@media(max-width:900px){.links{display:none}.search{width:140px}}
+@media(max-width:520px){.search{display:none}.brand span{display:none}nav{justify-content:space-between}}
+</style>
+<div class="bg" id="bg"><i></i><i></i><i></i><b>L</b></div>
+<nav>
+  <a class="brand" href="#top"><img src="avatar.jpg?v=5" alt=""><span class="it" data-en="Lamia Al-Rashedi" data-ar="لمياء الرشيدي">Lamia Al-Rashedi</span></a>
+  <div class="links">
+    <a href="#about" data-en="About" data-ar="نبذة">About</a>
+    <a href="#experience" data-en="Experience" data-ar="الخبرات">Experience</a>
+    <a href="#certificates" data-en="Certificates" data-ar="الشهادات">Certificates</a>
+    <a href="#skills" data-en="Skills" data-ar="المهارات">Skills</a>
+    <a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a>
+    <a href="#write" data-en="Contact" data-ar="تواصل">Contact</a>
+  </div>
+  <label class="pill search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search certificates…" data-ph-en="Search certificates…" data-ph-ar="ابحث في الشهادات…"></label>
+  <div class="pill lang"><button id="en" class="on">EN</button><button id="ar">عربي</button></div>
+</nav>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;grid-auto-flow:dense}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 40px rgba(0,0,0,.35);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,-999px) var(--my,-999px),rgba(255,255,255,.08),transparent 60%);pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:var(--line2)}
+.rv{opacity:0;transform:translateY(24px) scale(.98)}
+.rv.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.s2{grid-column:span 2}.s3{grid-column:1/-1}.r2{grid-row:span 2}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.s2,.s3{grid-column:auto}.r2{grid-row:auto}}
+.tog{width:52px;height:30px;border-radius:99px;border:1px solid var(--line2);background:#2a2a2a;position:relative;flex:none;transition:background .3s}
+.tog::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.tog.on{background:#5a5a5a}.tog.on::after{transform:translateX(22px)}
+[dir=rtl] .tog.on::after{transform:translateX(-22px)}
+.arrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:background .2s}
+.arrow:hover{background:rgba(255,255,255,.1)}
+[dir=rtl] .arrow svg{transform:scaleX(-1)}
+</style>
+<main id="top">
+
+<style>
+.hero{min-height:600px;display:flex;flex-direction:column;padding:28px;border-radius:40px;border-color:rgba(255,255,255,.18)}
+.hero .top{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.screen{flex:1;margin-top:18px;gap:0;border-radius:24px;background:linear-gradient(160deg,#1e1e1e,#0e0e0e);border:1px solid var(--line);padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.avw{position:relative;margin-bottom:auto;align-self:flex-start;width:clamp(110px,16vw,170px);aspect-ratio:1;border-radius:50%;animation:float 6s ease-in-out infinite}
+.av{position:relative;display:block;width:100%;height:100%;border-radius:50%;background:#000;border:2px solid var(--pk);box-shadow:0 0 40px rgba(226,122,163,.3);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 60px rgba(226,122,163,.5)}}
+.brand img,.on-row img,.msg-h img{animation:glow 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.hero h1{margin:28px 0 0;font:italic 400 clamp(40px,6vw,72px)/1.02 "Playfair Display",serif}
+[dir=rtl] .hero h1{font:700 clamp(40px,6vw,68px)/1.15 Tajawal,sans-serif}
+.sub{margin:10px 0 4px;letter-spacing:.2em;font-size:13px;color:#cfcfcf}
+[dir=rtl] .sub{letter-spacing:0;font-size:16px}
+.uni{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0 2px;font-size:15px;color:#dcdcdc}
+.uni b{font-weight:600;font-size:12px;letter-spacing:.12em;padding:3px 10px;border-radius:99px;background:#f2f2f2;color:#111}
+.type{min-height:26px;color:var(--mute)}.type::after{content:"|";color:var(--pk);animation:blink 1s steps(1) infinite;margin-inline-start:2px}
+@keyframes blink{50%{opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.chips span{font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cta{height:48px;padding:0 22px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.06);font-size:13px;letter-spacing:.12em;text-transform:uppercase;transition:background .2s}
+[dir=rtl] .cta{letter-spacing:0;font-size:15px}
+.cta:hover{background:#f2f2f2;color:#111}
+.pinb{height:48px;padding:0 20px;font-size:14px;border-color:rgba(226,122,163,.45)}
+.pinb svg{color:var(--pk)}
+.pinb:hover{background:rgba(226,122,163,.12)}
+</style>
+<section class="card hero s2 r2 rv">
+  <div class="top"><span>01</span><a href="#about" data-en="Read more…" data-ar="اقرأ المزيد…">Read more…</a></div>
+  <div class="screen">
+    <span class="avw"><img class="av" src="avatar.jpg?v=5" alt="Lamia avatar"></span>
+    <h1 data-en="Lamia Al-Rashedi" data-ar="لمياء الرشيدي">Lamia Al-Rashedi</h1>
+    <div class="sub" data-en="GENERATIVE AI — CYBERSECURITY" data-ar="ذكاء اصطناعي توليدي — أمن سيبراني">GENERATIVE AI — CYBERSECURITY</div>
+    <div class="uni"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span data-en="Student at Prince Musaed bin Abdulrahman University" data-ar="طالبة في جامعة الأمير مساعد بن عبدالرحمن">Student at Prince Musaed bin Abdulrahman University</span><b>PMAU</b></div>
+    <div class="type" id="type"></div>
+    <div class="chips"><span data-en="17+ Certificates" data-ar="+17 شهادة">17+ Certificates</span><span data-en="University AI Projects" data-ar="مشاريع جامعية">University AI Projects</span><span data-en="Cybersecurity Training" data-ar="تدريب في الأمن السيبراني">Cybersecurity Training</span></div>
+    <div class="row">
+      <a class="cta" href="#certificates" data-en="View certificates" data-ar="عرض الشهادات" style="display:inline-flex;align-items:center">View certificates</a>
+      <a class="pill pinb" href="#write"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-4-5 5M9 15l-4-4 2-2 5 1 4-4 1-3z"/></svg><span data-en="Pin board" data-ar="لوحة الدبابيس">Pin board</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.on-row{display:flex;align-items:center;gap:14px;margin-top:18px}
+.on-row img{width:56px;height:56px;border-radius:50%;background:#000;border:1.5px solid var(--pk);box-shadow:0 0 14px rgba(226,122,163,.2)}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.ppl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.ppl li{display:flex;align-items:center;gap:12px}
+.ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#1f1f1f;display:grid;place-items:center;flex:none}
+.more{margin-top:14px;border:0;background:none;color:var(--mute);font-size:14px;padding:6px 0}
+.more:hover{color:var(--ink)}
+.extra{display:none}.extra.show{display:flex}
+</style>
+<a class="card rv" href="https://www.linkedin.com/in/lamia-alrashedi-160981381" id="contact">
+  <div class="lbl"><span class="dot"></span>&nbsp; <span data-en="Online…" data-ar="متصلة…">Online…</span></div>
+  <div class="on-row"><img src="avatar.jpg?v=5" alt=""><div style="flex:1"><div class="it" style="font-size:20px" data-en="Lamia Al-Rashedi" data-ar="لمياء الرشيدي">Lamia Al-Rashedi</div><div style="color:var(--mute);font-size:14px">@lamia.alrashedi · LinkedIn</div></div><span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></span></div>
+</a>
+
+<section class="card rv">
+  <div class="lbl">• <span data-en="Interests" data-ar="اهتماماتي">Interests</span></div>
+  <ul class="ppl" id="ints"></ul>
+</section>
+
+<style>
+.msg-h{display:flex;align-items:center;gap:12px}
+.msg-h img{width:42px;height:42px;border-radius:50%;background:#000;border:1.5px solid var(--pk);box-shadow:0 0 14px rgba(226,122,163,.2)}
+.heart{position:absolute;top:16px;inset-inline-end:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#1d1d1d;display:grid;place-items:center;transition:transform .2s}
+.heart.on{background:var(--pk);color:#fff;transform:scale(1.1)}
+.bubble{margin-top:14px;padding:14px 16px;border-radius:18px;border-start-start-radius:4px;background:rgba(255,255,255,.06);font-size:14px;line-height:1.65;color:#d8d8d8}
+</style>
+<section class="card rv" id="about">
+  <button class="heart" id="heart" aria-label="Like"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7 4.5c2 0 3.5 1.1 5 2.8 1.5-1.7 3-2.8 5-2.8 3.6 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
+  <div class="msg-h"><img src="avatar.jpg?v=5" alt=""><div style="font-size:13px;color:var(--mute)"><span data-en="New message from" data-ar="رسالة جديدة من">New message from</span><br><span style="color:var(--ink)">@lamia.alrashedi</span></div></div>
+  <p class="bubble" data-en="I'm a Generative AI student at Prince Musaed bin Abdulrahman University (PMAU), genuinely passionate about building intelligent things that make a real difference. Through my university projects I've turned ideas into working AI products — most recently Brainify, an AI platform that helps brands review and create marketing content — and every project made me hungrier to learn more. My hands-on training in the Cybersecurity Department at Majmaah University showed me how AI and security meet in the real world, and I'm driven to grow at exactly that intersection." data-ar="طالبة ذكاء اصطناعي توليدي في جامعة الأمير مساعد بن عبدالرحمن (PMAU)، شغوفة ببناء حلول ذكية تصنع فرقًا حقيقيًا. حوّلت أفكاري في مشاريعي الجامعية إلى منتجات ذكاء اصطناعي حقيقية، آخرها Brainify، منصة تساعد العلامات التجارية على تقييم محتواها التسويقي وكتابته، وكل مشروع زادني شغفًا للتعلّم أكثر. وتدريبي العملي في إدارة الأمن السيبراني بجامعة المجمعة عرّفني كيف يلتقي الذكاء الاصطناعي بالأمن في الواقع، وطموحي أن أتميّز في هذا المجال."></p>
+  <a class="pill mail" href="mailto:lamia16160@gmail.com"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>lamia16160@gmail.com</a>
+  <a class="pill mail gh" style="margin-top:8px" href="https://github.com/lamia098"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>github.com/lamia098</a>
+</section>
+
+<style>
+.mail{margin-top:14px;font-size:14px;width:100%;justify-content:center}
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:600px){.sk{grid-template-columns:minmax(0,1fr)}}
+.sk div{border:1px solid var(--line);border-radius:18px;padding:16px;background:rgba(255,255,255,.03)}
+.sk b{display:block;font-weight:500;margin-bottom:10px}
+.sk span{display:inline-block;font-size:13px;padding:4px 10px;margin:0 6px 6px 0;border-radius:99px;background:rgba(255,255,255,.06);color:#d4d4d4}
+[dir=rtl] .sk span{margin:0 0 6px 6px}
+</style>
+<section class="card s2 rv" id="skills">
+  <div class="lbl" data-en="What I work with" data-ar="أدواتي ومهاراتي">What I work with</div>
+  <h2 data-en="Skills" data-ar="المهارات">Skills</h2>
+  <div class="sk" id="sk"></div>
+</section>
+
+<style>
+.cal{display:flex;align-items:center;gap:16px;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line);width:max-content;max-width:100%}
+.cal .d{font-size:44px;font-weight:300;line-height:1}
+.cal .m{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.xp h3{margin:16px 0 2px;font-size:18px;font-weight:500}
+.xp ul{margin:12px 0 0;padding-inline-start:18px;color:#cfcfcf;font-size:14px;display:none}
+.xp ul.show{display:block}.xp li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+</style>
+<section class="card xp rv" id="experience">
+  <div class="cal"><div class="d" id="cd"></div><div><div class="m" id="cm"></div><div style="font-size:12px;color:var(--mute)" id="cy"></div></div></div>
+  <div class="lbl" style="margin-top:18px">• <span data-en="Experience" data-ar="الخبرات">Experience</span></div>
+  <h3 data-en="Cybersecurity Trainee" data-ar="متدربة أمن سيبراني">Cybersecurity Trainee</h3>
+  <div style="color:var(--mute);font-size:14px" data-en="Cybersecurity Department, Majmaah University · Jun – Aug 2026" data-ar="إدارة الأمن السيبراني، جامعة المجمعة · يونيو – أغسطس 2026">Cybersecurity Department, Majmaah University · Jun – Aug 2026</div>
+  <ul id="xpl">
+    <li data-en="Monitored email security and threats using Microsoft Defender and the Microsoft 365 Security portal." data-ar="مراقبة أمن البريد الإلكتروني والتهديدات باستخدام Microsoft Defender وبوابة Microsoft 365 Security."></li>
+    <li data-en="Investigated and verified user accounts and activity in Microsoft Entra ID with Global Reader privileges." data-ar="التحقق من حسابات المستخدمين ونشاطهم عبر Microsoft Entra ID بصلاحية Global Reader."></li>
+    <li data-en="Reviewed user risk scores and security policies to support the security team." data-ar="مراجعة مؤشرات المخاطر وسياسات الأمان لدعم فريق الأمن السيبراني."></li>
+  </ul>
+  <div class="tags"><span>Microsoft Defender</span><span>Microsoft 365</span><span>Entra ID</span><span>Email Security</span></div>
+  <button class="more" id="xpb" data-en="Show details ↓" data-ar="عرض التفاصيل ↓">Show details ↓</button>
+</section>
+
+<style>
+.list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px}
+.list li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer}
+.list li:last-child{border:0}
+.th{width:44px;height:44px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:1px solid var(--line);flex:none}
+.list .t{flex:1;font-size:15px}.list .i{display:block;font-size:12px;color:var(--mute)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:20px}
+.gc{border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.03);padding:10px;cursor:pointer;transition:transform .3s,border-color .3s;text-align:start}
+.gc:hover{transform:translateY(-4px);border-color:var(--line2)}
+.gc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;filter:grayscale(1) brightness(.85);transition:filter .4s;display:block}
+.gc:hover img{filter:none}
+.gc b{display:block;font-weight:500;font-size:14px;margin:10px 4px 2px}
+.gc span{display:block;font-size:12px;color:var(--mute);margin:0 4px 4px}
+h2{margin:6px 0 0;font:italic 400 clamp(28px,3.4vw,40px)/1.1 "Playfair Display",serif}
+[dir=rtl] h2{font:700 clamp(28px,4vw,40px)/1.2 Tajawal,sans-serif}
+.empty{color:var(--mute);font-size:14px;margin-top:16px}
+</style>
+<section class="card s2 rv">
+  <div class="lbl">○ <span data-en="Top certificates" data-ar="أبرز الشهادات">Top certificates</span></div>
+  <ul class="list" id="top4"></ul>
+  <a class="more" href="#certificates" style="display:inline-block" data-en="View all 17 →" data-ar="عرض الـ 17 كلها ←">View all 17 →</a>
+</section>
+
+<style>
+.bf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:14px}
+@media(max-width:900px){.bf{grid-template-columns:minmax(0,1fr)}}
+.bf p{margin:8px 0 0;color:#d0d0d0}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:12px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-top:12px}
+.ft{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start}
+.ft li{display:flex;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);font-size:14.5px;color:#d8d8d8}
+.ft li::before{content:"✦";color:var(--mute)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.stack span{font-size:12.5px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.06);color:#cfcfcf}
+.go{margin-top:20px;display:inline-flex}
+.ml{margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
+</style>
+<section class="card s3 rv" id="projects">
+  <div class="lbl" data-en="Projects" data-ar="المشاريع">Projects</div>
+  <div class="bf">
+    <div>
+      <h2>Brainify</h2>
+      <div style="font-size:18px;margin-top:4px" data-en="AI Platform for Marketing Content" data-ar="منصة ذكاء اصطناعي للمحتوى التسويقي">AI Platform for Marketing Content</div>
+      <span class="st"><span class="dot"></span><span data-en="University project · in active development" data-ar="مشروع جامعي · ما زال قيد التطوير">University project · in active development</span></span>
+      <p data-en="An AI platform that helps brands and content creators publish with confidence on TikTok, Snapchat and X." data-ar="منصة تساعد أصحاب العلامات التجارية وصنّاع المحتوى على النشر بثقة على تيك توك وسناب شات وإكس.">An AI platform that helps brands and content creators publish with confidence on TikTok, Snapchat and X.</p>
+      <div class="stack"><span>LangChain</span><span>OpenAI (GPT)</span><span>Python</span><span>FastAPI</span><span>Laravel 12</span><span>PHP</span><span>PostgreSQL (Neon)</span><span>Laravel Cloud</span><span>Render</span><span>Google OAuth</span></div>
+      <a class="cta go" href="https://brainify-production-kjulra.laravel.cloud" style="align-items:center" data-en="Visit Brainify ↗" data-ar="زيارة Brainify ↗">Visit Brainify ↗</a>
+      <div style="font-size:12px;color:var(--dim);margin-top:8px">brainify-production-kjulra.laravel.cloud</div>
+    </div>
+    <ul class="ft">
+      <li data-en="Reviews videos before posting, scoring them against marketing criteria and each platform's rules, with practical tips to improve." data-ar="فحص المقاطع قبل نشرها، وتقييمها على معايير تسويقية وشروط كل منصة، مع ملاحظات عملية للتحسين."></li>
+      <li data-en="Writes captions and hashtags in each brand's tone and its audience's dialect." data-ar="كتابة منشورات وهاشتاقات بنبرة كل علامة تجارية ولهجة جمهورها."></li>
+      <li data-en="Generates daily content plans for marketing campaigns." data-ar="خطط محتوى يومية للحملات التسويقية."></li>
+      <li data-en="Google sign-in, subscription plans, and an installable web app (PWA)." data-ar="تسجيل دخول بحساب Google، وباقات اشتراك، وتطبيق ويب يتثبّت على الجوال (PWA)."></li>
+    </ul>
+  </div>
+  <div class="bf ml">
+    <div>
+      <div class="lbl" data-en="Showcased at Entelaqa AI" data-ar="مشاركة في انطلاقة الذكاء الاصطناعي">Showcased at Entelaqa AI</div>
+      <h2>Mello's Space</h2>
+      <div style="font-size:18px;margin-top:4px" data-en="From Imagination to Entelaqa" data-ar="من خيال إلى انطلاقة">From Imagination to Entelaqa</div>
+      <span class="st" data-en="Entelaqa AI · Robotics &amp; AI Club, Umm Al-Qura University" data-ar="انطلاقة الذكاء الاصطناعي · نادي الروبوتات والذكاء الاصطناعي، جامعة أم القرى">Entelaqa AI · Robotics &amp; AI Club, Umm Al-Qura University</span>
+      <p data-en="An interactive AI experience built around three characters who take each visitor on a short journey from their name to their imagination." data-ar="تجربة تفاعلية بالذكاء الاصطناعي مبنية على ثلاث شخصيات تأخذ الزائر في رحلة قصيرة من اسمه إلى خياله.">An interactive AI experience built around three characters who take each visitor on a short journey from their name to their imagination.</p>
+      <a class="cta go" href="https://starter-kit-production-fw3php.laravel.cloud" style="align-items:center" data-en="Visit Mello's Space ↗" data-ar="زيارة Mello's Space ↗">Visit Mello's Space ↗</a>
+      <div style="font-size:12px;color:var(--dim);margin-top:8px">starter-kit-production-fw3php.laravel.cloud</div>
+    </div>
+    <ul class="ft">
+      <li data-en="The visitor types their name, and Mello prints them a ticket." data-ar="يكتب الزائر اسمه، فتطبع له Mello تذكرة."></li>
+      <li data-en="Lelo asks them about their imagination." data-ar="تسأله Lelo عن خياله."></li>
+      <li data-en="Loki turns their answers into an AI-generated GIF." data-ar="ويحوّل Loki إجاباته إلى GIF بالذكاء الاصطناعي."></li>
+    </ul>
+  </div>
+</section>
+
+<section class="card s3 rv" id="certificates">
+  <div class="lbl" data-en="Learning never stops" data-ar="التعلّم لا يتوقف">Learning never stops</div>
+  <h2 data-en="Certificates" data-ar="الشهادات">Certificates</h2>
+  <div class="gal" id="gal"></div>
+  <p class="empty" id="none" hidden data-en="No certificate matches your search." data-ar="لا توجد شهادة تطابق البحث."></p>
+</section>
+
+<style>
+.wr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:stretch}
+@media(max-width:900px){.wr{grid-template-columns:minmax(0,1fr)}}
+.wr p{color:#cfcfcf;margin:10px 0 0}
+.board{min-height:320px;border-radius:24px;border:1px solid var(--line);padding:26px 18px;display:flex;flex-wrap:wrap;gap:22px 18px;justify-content:center;align-content:flex-start;background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px) 0 0/18px 18px,rgba(255,255,255,.02)}
+.nt{position:relative;width:200px;min-height:170px;font-size:14px;line-height:1.55;transform:rotate(var(--r));transition:transform .3s;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;overflow-wrap:anywhere;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}
+.nt:hover{transform:rotate(0) scale(1.05);z-index:2}
+.nt b{display:block;margin-top:10px;font-size:12px;font-weight:600;opacity:.75}
+.nt .x{position:absolute;top:6px;inset-inline-end:8px;border:0;background:none;font-size:14px;opacity:.55;padding:2px 6px;z-index:3;color:inherit}
+.nt svg{position:absolute;pointer-events:none}
+/* 1 stamp letter */
+.nt.stamp{padding:9px;color:#f1e6d8;font-family:"Playfair Display",serif;font-style:italic;font-size:15px;background:linear-gradient(135deg,rgba(255,255,255,.06),transparent 45%),repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 2px,transparent 2px 4px),#5b4134;-webkit-mask:radial-gradient(4.5px at 4.5px 4.5px,#0000 97%,#000) -4.5px -4.5px/12px 12px round,linear-gradient(#000 0 0) content-box;mask:radial-gradient(4.5px at 4.5px 4.5px,#0000 97%,#000) -4.5px -4.5px/12px 12px round,linear-gradient(#000 0 0) content-box}
+.nt.stamp .in{padding:22px 14px 40px;min-height:150px;border:1px solid rgba(241,230,216,.18)}
+.nt.stamp b{font-family:Manrope,sans-serif;font-style:normal;color:#d9c7b3}
+.nt.stamp .pm{right:10px;bottom:8px;width:56px;height:56px;opacity:.75}
+/* 2 torn paper + clip + stars */
+.nt.torn{padding:28px 20px 34px;color:#2a2622;background:linear-gradient(100deg,rgba(0,0,0,.03),transparent 30%,rgba(0,0,0,.025) 60%,transparent),#ebe5d8;clip-path:polygon(0 0,100% 0,100% 88%,96% 90%,92% 87%,88% 91%,83% 88%,78% 92%,73% 88%,68% 91%,62% 87%,57% 92%,52% 88%,46% 91%,41% 87%,35% 92%,30% 88%,24% 91%,19% 87%,13% 92%,8% 88%,3% 91%,0 89%);overflow:visible}
+.nt.torn-w{position:relative;width:200px;transform:rotate(var(--r));transition:transform .3s;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}
+.nt.torn-w:hover{transform:rotate(0) scale(1.05);z-index:2}
+.nt.torn-w>.nt{transform:none;animation:none;filter:none;width:100%}
+.nt.torn-w .clip{top:-14px;right:30px;width:20px;height:54px}
+.nt.torn-w .s1{top:-18px;left:-18px;width:44px;height:44px}
+.nt.torn-w .s2{bottom:-6px;right:-10px;width:30px;height:30px}
+.nt.torn-w .s3{bottom:12px;right:22px;width:22px;height:22px}
+/* 3 clipboard paper + dots + chrome star */
+.nt.board3{padding:44px 20px 24px;color:#2b2b2b}
+.nt.board3::before{content:"";position:absolute;inset:26px -22px -4px -20px;background:radial-gradient(#111 1.6px,transparent 2px) 0 0/14px 14px,#f1ede4;transform:rotate(-6deg);z-index:-2}
+.nt.board3::after{content:"";position:absolute;inset:14px 4px 0 4px;border-radius:12px 16px 10px 14px;background:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1.5px) 0 0/5px 5px,#efece6;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 0 12px rgba(0,0,0,.08);z-index:-1}
+.nt.board3 .bc{top:-12px;left:50%;margin-left:-40px;width:80px;height:46px}
+.nt.board3 .cs{top:0;left:-16px;width:48px;height:48px}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(var(--r))}}
+.bempty{color:var(--mute);align-self:center;text-align:center;font-size:14px}
+.wr form{display:grid;gap:10px;margin-top:20px}
+.wr input,.wr textarea{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px 16px;outline:none;transition:border-color .2s}
+.wr input:focus,.wr textarea:focus{border-color:var(--pk)}
+.wr textarea{min-height:110px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kind{width:104px;height:96px;border-radius:18px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);position:relative;overflow:hidden;padding:0;transition:border-color .2s,background .2s}
+.kind:hover{border-color:var(--line2)}.kind.on{border-color:var(--pk);background:rgba(226,122,163,.1)}
+.kind .pv{position:absolute;left:50%;top:50%;width:200px;transform:translate(-50%,-50%) scale(.38);pointer-events:none}
+.kind .pv .nt,.kind .pv .torn-w{animation:none}
+.send{height:48px;padding:0 24px;border-radius:99px;border:0;background:var(--pk);color:#fff;font-weight:500;transition:transform .2s,box-shadow .2s}
+.send:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(226,122,163,.35)}
+.send:disabled{opacity:.5;transform:none}
+.ok{font-size:14px;color:var(--mute);min-height:20px}
+.reply{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:20px;border-start-start-radius:6px;background:rgba(226,122,163,.12);border:1px solid rgba(226,122,163,.35);animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;--r:0deg}
+.reply[hidden]{display:none}
+.reply img{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--pk);background:#000;flex:none}
+.reply .rn{font-size:12px;color:var(--pk);font-weight:600}
+.reply p{margin:2px 0 0;white-space:pre-line;color:#f2f2f2;font-size:15px}
+</style>
+<section class="card s3 rv" id="write">
+  <div class="wr">
+    <div>
+      <div class="lbl" data-en="Pin board" data-ar="لوحة الدبابيس">Pin board</div>
+      <h2 data-en="Leave me a note" data-ar="اترك لي كلمة">Leave me a note</h2>
+      <p data-en="Write a kind word, a question or an opportunity — it gets pinned to the board as a sticker." data-ar="اكتب كلمة حلوة أو سؤال أو فرصة، وتتثبّت على اللوحة كستيكر."></p>
+      <form id="wf">
+        <textarea id="wm" required maxlength="220" placeholder="Write something nice…" data-ph-en="Write something nice…" data-ph-ar="اكتب كلمة حلوة…"></textarea>
+        <input id="wn" maxlength="40" autocomplete="name" placeholder="Your name (optional)" data-ph-en="Your name (optional)" data-ph-ar="اسمك (اختياري)">
+        <div class="opts" id="opts">
+          <button type="button" class="kind on" data-k="torn" aria-label="Torn paper"></button>
+          <button type="button" class="kind" data-k="board3" aria-label="Clipboard"></button>
+        </div>
+        <div><button class="send" type="submit" id="pin" data-en="Pin it 📌" data-ar="ثبّتها 📌">Pin it 📌</button></div>
+        <div class="ok" id="wo" aria-live="polite"></div>
+        <div class="reply" id="reply" hidden><img src="avatar.jpg?v=5" alt=""><div><span class="rn" data-en="Lamia" data-ar="لمياء">Lamia</span><p id="rt"></p></div></div>
+      </form>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><a class="pill mail" style="width:auto" href="mailto:lamia16160@gmail.com">lamia16160@gmail.com</a><a class="pill mail gh" style="width:auto" href="https://github.com/lamia098"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>github.com/lamia098</a></div>
+    </div>
+    <div class="board" id="board"><div class="bempty" id="bempty" data-en="Loading the board…" data-ar="جارٍ تحميل اللوحة…">Loading the board…</div></div>
+  </div>
+</section>
+
+<style>
+footer.card{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 28px;font-size:14px;color:var(--mute)}
+.ln{width:80px;height:2px;background:rgba(255,255,255,.15);position:relative;overflow:hidden}
+.ln::after{content:"";position:absolute;inset-block:0;width:30%;background:#f2f2f2;animation:slide 2.4s ease-in-out infinite}
+@keyframes slide{from{inset-inline-start:-30%}to{inset-inline-start:100%}}
+</style>
+<footer class="card s3 rv">
+  <span style="display:flex;gap:16px;flex-wrap:wrap"><a href="mailto:lamia16160@gmail.com">lamia16160@gmail.com</a><a href="https://github.com/lamia098">GitHub</a><a href="https://www.linkedin.com/in/lamia-alrashedi-160981381">LinkedIn</a></span>
+  <span data-en="Generative AI • Cybersecurity" data-ar="ذكاء اصطناعي توليدي • أمن سيبراني">Generative AI • Cybersecurity</span>
+  <span class="ln"></span>
+</footer>
+</main>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:14px}
+.lb.show{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.lb img{max-width:min(1100px,100%);max-height:78vh;border-radius:16px;border:1px solid var(--line)}
+.lb .cap{text-align:center;color:#ddd}
+.lb .x{position:absolute;top:18px;inset-inline-end:18px}
+.lb .nv{position:absolute;top:50%}.lb .pv{inset-inline-start:14px}.lb .nx{inset-inline-end:14px}
+.lb .arrow{width:46px;height:46px;background:rgba(255,255,255,.08)}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="arrow x" id="lbx" aria-label="Close">✕</button>
+  <button class="arrow nv pv" id="lbp" aria-label="Previous">‹</button>
+  <img id="lbi" alt="">
+  <div class="cap" id="lbc"></div>
+  <button class="arrow nv nx" id="lbn" aria-label="Next">›</button>
+</div>
+
+<script>
+{
+const C=[
+["AI Concepts & Advanced Applications","مفاهيم الذكاء الاصطناعي وتطبيقاته المتقدمة","SDAIA","سدايا"],
+["Fundamentals of Artificial Intelligence","مبادئ الذكاء الاصطناعي","SDAIA","سدايا"],
+["eJPT Bootcamp","معسكر eJPT","Cybersecurity Club, King Abdulaziz University","نادي الأمن السيبراني، جامعة الملك عبدالعزيز"],
+["Cybersecurity Training","تدريب في الأمن السيبراني","Cybersecurity Department, Majmaah University","إدارة الأمن السيبراني، جامعة المجمعة"],
+["IBM SkillsBuild Program","برنامج IBM SkillsBuild","IBM SkillsBuild & eYouth","IBM SkillsBuild و eYouth"],
+["Smart Automation with Cursor & N8N","الأتمتة الذكية للأعمال باستخدام Cursor و N8N","AI Advanced Studies Center, King Saud University","مركز الدراسات المتقدمة في الذكاء الاصطناعي، جامعة الملك سعود"],
+["Effective Use of AI in Academic & Professional Settings","الاستخدام الفعّال للذكاء الاصطناعي في البيئات الأكاديمية والمهنية","Beyond AI, King Saud University","مبادرة Beyond AI، جامعة الملك سعود"],
+["Intro to NLP for the Saudi Dialect","مدخل إلى معالجة اللغة الطبيعية للهجة السعودية","Masar Initiative","مبادرة مسار"],
+["Building a Smart Assistant with AI","بناء مساعد ذكي باستخدام الذكاء الاصطناعي","Masar Initiative","مبادرة مسار"],
+["The Importance of Data Science & AI","أهمية علوم البيانات والذكاء الاصطناعي","Doroob","دروب"],
+["AI in Education","الذكاء الاصطناعي في التعليم","Saudi Electronic University","الجامعة السعودية الإلكترونية"],
+["Afaq AI Initiative","مبادرة آفاق للذكاء الاصطناعي","AI Pioneers Team · eYouth & IBM SkillsBuild","فريق روّاد الذكاء الاصطناعي"],
+["AI and a Smart Career Path","ذكاء اصطناعي.. ومسار مهني ذكي","College of Education, King Saud University","كلية التربية، جامعة الملك سعود"],
+["Modern Project Management & AI","إدارة المشاريع الحديثة والذكاء الاصطناعي","Lrnrs Academy","أكاديمية Lrnrs"],
+["From IoT to Orbit","من إنترنت الأشياء إلى المدار","DRAG Group","مجموعة دراق"],
+["Full-Stack Web Development Bootcamp","معسكر تطوير الويب المتكامل","Programming Club","نادي البرمجة"],
+["Git & GitHub Basics","أساسيات Git و GitHub","Programming Club","نادي البرمجة"]
+];
+const I=[["Generative AI","الذكاء الاصطناعي التوليدي","✦"],["Cybersecurity","الأمن السيبراني","⛨"],["LLMs & AI Agents","النماذج اللغوية ووكلاء الذكاء الاصطناعي","◎"],["Prompt Engineering","هندسة الأوامر","✎"],["Machine Learning","تعلّم الآلة","◇"],["Ethical Hacking","الاختراق الأخلاقي","⌘"],["Data Privacy","خصوصية البيانات","◐"]];
+const T={en:["Generative AI Specialist","AI Engineer","Cybersecurity Enthusiast"],ar:["متخصصة ذكاء اصطناعي توليدي","مهندسة ذكاء اصطناعي","شغوفة بالأمن السيبراني"]};
+const K=[["Generative AI","الذكاء الاصطناعي التوليدي",["LLMs","LangChain","OpenAI (GPT)","Prompt Engineering","AI Agents","NLP"]],["Automation","الأتمتة",["N8N","Cursor","Workflow Automation"]],["Cybersecurity","الأمن السيبراني",["Microsoft Defender","Microsoft 365 Security","Entra ID","Email Security","eJPT"]],["Development & Data","التطوير والبيانات",["Python","FastAPI","Laravel","PHP","PostgreSQL","Git & GitHub","Data Science"]]];
+const $=s=>document.querySelector(s);
+let L='en';try{L=localStorage.getItem('lang')||'en'}catch(e){}
+const src=i=>'c/'+String(i+1).padStart(2,'0')+'.jpg';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let shown=C.map((_,i)=>i),cur=0,showMore=false;
+function gal(){const q=$('#q').value.trim().toLowerCase();shown=C.map((_,i)=>i).filter(i=>!q||C[i].join(' ').toLowerCase().includes(q));
+$('#gal').innerHTML=shown.map(i=>`<button class="gc" data-i="${i}"><img loading="lazy" src="${src(i)}" alt=""><b>${esc(C[i][L=='en'?0:1])}</b><span>${esc(C[i][L=='en'?2:3])}</span></button>`).join('');
+$('#none').hidden=shown.length>0}
+function render(){document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[L]);
+document.querySelectorAll('[data-ph-en]').forEach(e=>e.placeholder=e.dataset[L=='en'?'phEn':'phAr']);
+$('#en').classList.toggle('on',L=='en');$('#ar').classList.toggle('on',L=='ar');
+$('#ints').innerHTML=I.map((x,k)=>`<li class="${k>2?'extra'+(showMore?' show':''):''}"><span class="ic">${x[2]}</span>${esc(x[L=='en'?0:1])}</li>`).join('');
+$('#top4').innerHTML=[0,2,3,5].map(i=>`<li data-i="${i}"><img class="th" src="${src(i)}" alt=""><span class="t">${esc(C[i][L=='en'?0:1])}<span class="i">${esc(C[i][L=='en'?2:3])}</span></span><span class="arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></span></li>`).join('');
+const d=new Date();$('#cd').textContent=d.getDate();$('#cm').textContent=d.toLocaleDateString(L=='en'?'en-US':'ar-SA-u-ca-gregory',{month:'long'});$('#cy').textContent=d.getFullYear();
+$('#sk').innerHTML=K.map(k=>`<div><b>${esc(k[L=='en'?0:1])}</b>${k[2].map(t=>`<span>${esc(t)}</span>`).join('')}</div>`).join('');
+gal();ti=0;tc=0;if(typeof drawBoard=='function')drawBoard()}
+$('#en').onclick=()=>{L='en';try{localStorage.setItem('lang',L)}catch(e){}render()};
+$('#ar').onclick=()=>{L='ar';try{localStorage.setItem('lang',L)}catch(e){}render()};
+$('#q').oninput=gal;
+$('#xpb').onclick=()=>$('#xpl').classList.toggle('show');
+$('#heart').onclick=e=>e.currentTarget.classList.toggle('on');
+let ti=0,tc=0,del=false;
+function typeLoop(){const w=T[L][ti%T[L].length];tc+=del?-1:1;$('#type').textContent=w.slice(0,tc);
+let t=del?40:80;if(!del&&tc==w.length){del=true;t=1600}else if(del&&tc==0){del=false;ti++;t=300}setTimeout(typeLoop,t)}
+function open(i){cur=shown.indexOf(i);if(cur<0){shown=C.map((_,k)=>k);cur=i}show()}
+function show(){const i=shown[cur];$('#lbi').src=src(i);$('#lbc').textContent=C[i][L=='en'?0:1]+' — '+C[i][L=='en'?2:3];$('#lb').classList.add('show')}
+function step(n){cur=(cur+n+shown.length)%shown.length;show()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)open(+t.dataset.i)});
+$('#lbx').onclick=()=>$('#lb').classList.remove('show');
+$('#lb').onclick=e=>{if(e.target.id=='lb')$('#lb').classList.remove('show')};
+$('#lbp').onclick=()=>step(L=='ar'?1:-1);$('#lbn').onclick=()=>step(L=='ar'?-1:1);
+document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('show'))return;if(e.key=='Escape')$('#lb').classList.remove('show');if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1)});
+const io=new IntersectionObserver(es=>es.forEach((en,k)=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('in'),k*90);io.unobserve(en.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+const W={en:{empty:"No notes yet — be the first to pin one!",off:"The board can't be reached right now. You can email me at lamia16160@gmail.com.",ro:"Only invited guests can pin notes here. You can email me at lamia16160@gmail.com.",mail:"Your email app is opening with your note — just press send ♡\nThank you for your lovely presence ♡",ok:"Your note arrived and it's now on the board.\nThank you for your lovely presence ♡",err:"Couldn't pin your note — please try again.",full:"The board is full right now."},ar:{empty:"ما فيه رسائل للحين، كن أول من يثبّت كلمة!",off:"ما قدرنا نوصل للوحة الحين. تقدر تراسلني على lamia16160@gmail.com.",ro:"تثبيت الرسائل هنا للضيوف المدعوين فقط. تقدر تراسلني على lamia16160@gmail.com.",mail:"ينفتح لك برنامج الإيميل وكلمتك جاهزة، اضغط إرسال وتوصلني ♡\nشكرًا لوجودك اللطيف ♡",ok:"وصلت كلمتك وصارت على اللوحة\nشكرًا لوجودك اللطيف ♡",err:"ما قدرنا نثبّت رسالتك، حاول مرة ثانية.",full:"اللوحة ممتلئة الحين."}};
+let kind='torn',notes=[],dbx=null,owner=false,state='load';
+document.querySelectorAll('#opts .kind').forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll('#opts .kind').forEach(x=>x.classList.toggle('on',x===b))});
+const rot=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))|0;return ((h%9)-4)*1.2+'deg'};
+function drawBoard(){const bd=$('#board');
+ if(!notes.length&&state=='off'){bd.innerHTML='';bd.append(mk('torn',L=='en'?'Thanks for stopping by! Leave me a note and it will reach my inbox ♡':'شكرًا لزيارتك! اترك لي كلمة وبتوصلني على الإيميل ♡',L=='en'?'Lamia':'لمياء','welcome'));return}
+ if(!notes.length){bd.innerHTML='';const e=document.createElement('div');e.className='bempty';e.textContent=state=='off'?W[L].off:state=='load'?(L=='en'?'Loading the board…':'جارٍ تحميل اللوحة…'):W[L].empty;bd.append(e);return}
+ bd.innerHTML='';notes.forEach(n=>{const host=mk(n.k,n.m,n.n,n.id);
+  if(owner){const x=document.createElement('button');x.className='x';x.textContent='✕';x.title='Remove';x.onclick=async()=>{try{await dbx.doc('notes/'+n.id).delete()}catch(e){}};host.querySelector('.nt:not(.torn-w)').append(x)}
+  bd.append(host)})}
+function mk(k0,m,nm,id){const k=['torn','board3'].includes(k0)?k0:'torn';
+  const d=document.createElement('div');d.className='nt '+k;
+  const t=document.createElement('div');t.dir='auto';t.textContent=m;d.append(t);if(nm){const b=document.createElement('b');b.dir='auto';b.textContent='— '+nm;d.append(b)}
+  let host=d;
+  if(k=='stamp'){const w=document.createElement('div');w.className='in';while(d.firstChild)w.append(d.firstChild);d.append(w);d.insertAdjacentHTML('beforeend',PM)}
+  if(k=='torn'){host=document.createElement('div');host.className='nt torn-w';host.append(d);host.insertAdjacentHTML('beforeend',PC+ST('s1')+ST('s2')+ST('s3'))}
+  if(k=='board3'){d.insertAdjacentHTML('beforeend',BC+CS)}
+  host.style.setProperty('--r',id?rot(id):'0deg');return host}
+const PM='<svg class="pm" viewBox="0 0 60 60" fill="none" stroke="#e8d9c6" stroke-width="1.4"><circle cx="30" cy="30" r="26"/><circle cx="30" cy="30" r="18"/><path d="M14 30h32M16 24h28M16 36h28" stroke-width="1"/><text x="30" y="33" font-size="8" text-anchor="middle" fill="#e8d9c6" stroke="none" font-family="serif">LR</text></svg>';
+const PC='<svg class="clip" viewBox="0 0 20 54" fill="none" stroke="#3a3a3a" stroke-width="2"><path d="M14 8v34a5 5 0 0 1-10 0V6a4 4 0 0 1 8 0v32"/></svg>';
+const ST=c=>'<svg class="'+c+'" viewBox="0 0 24 24"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".5" stop-color="#a9a9a9"/><stop offset="1" stop-color="#e6e6e6"/></linearGradient></defs><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="url(#sg)" stroke="#8a8a8a" stroke-width=".5"/></svg>';
+const BC='<svg class="bc" viewBox="0 0 80 46"><defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f5f5"/><stop offset=".55" stop-color="#9b9b9b"/><stop offset="1" stop-color="#dcdcdc"/></linearGradient></defs><path d="M26 2h28l3 8v8h6l3 6v14H14V24l3-6h6v-8z" fill="url(#bg2)" stroke="#777" stroke-width=".8"/><circle cx="40" cy="8" r="2.5" fill="#555"/><rect x="14" y="34" width="52" height="5" fill="#8d8d8d"/></svg>';
+const CS='<svg class="cs" viewBox="0 0 24 24"><defs><radialGradient id="cg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#bdbdbd"/><stop offset=".8" stop-color="#6e6e6e"/><stop offset="1" stop-color="#d8d8d8"/></radialGradient></defs><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="url(#cg)" stroke="#999" stroke-width=".6" stroke-linejoin="round"/></svg>';
+$('#wf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#wm').value.trim();if(!m)return;
+ if(!dbx){const a=document.createElement('a');a.target='_top';a.href='mailto:lamia16160@gmail.com?subject='+encodeURIComponent(L=='en'?'A note from your website':'كلمة من موقعك')+'&body='+encodeURIComponent(m+($('#wn').value.trim()?'\n\n— '+$('#wn').value.trim():''));document.body.append(a);a.click();a.remove();$('#wm').value='';$('#wn').value='';$('#rt').textContent=W[L].mail;$('#reply').hidden=false;clearTimeout(window._rt);window._rt=setTimeout(()=>$('#reply').hidden=true,12000);return}
+ $('#pin').disabled=true;$('#wo').textContent='';$('#reply').hidden=true;
+ try{await dbx.collection('notes').add({m:m.slice(0,220),n:$('#wn').value.trim().slice(0,40),k:kind,t:Date.now()});$('#wm').value='';$('#wn').value='';$('#wo').textContent='';$('#rt').textContent=W[L].ok;$('#reply').hidden=false;clearTimeout(window._rt);window._rt=setTimeout(()=>$('#reply').hidden=true,9000)}
+ catch(err){$('#wo').textContent=err&&err.code=='invalid_argument'?W[L].ro:err&&err.code=='quota_exceeded'?W[L].full:W[L].err}
+ $('#pin').disabled=false});
+document.querySelectorAll('#opts .kind').forEach(b=>{const p=document.createElement('div');p.className='pv';p.append(mk(b.dataset.k,'',''));b.append(p)});
+(async()=>{const tm=setTimeout(()=>{if(state=='load'){state='off';drawBoard()}},10000);
+ let db=null;try{db=await claude.use('db')}catch(e){}
+ if(!db){clearTimeout(tm);state='off';drawBoard();return}
+ dbx=db;
+ try{const u=await claude.use('user');if(u){owner=!!(await u.isOwner());const w=await u.can('data.write');if(w===false)$('#wo').textContent=W[L].ro}}catch(e){}
+ db.collection('notes').orderBy('t','desc').limit(80).onSnapshot(sn=>{if(!sn.metadata.fromCache){clearTimeout(tm)}state='on';notes=sn.docs.map(d=>({id:d.id,...d.data()})).filter(n=>typeof n.m=='string');drawBoard()},()=>{clearTimeout(tm);state='off';drawBoard()});
+})();
+document.querySelectorAll('a[href^="http"],a[href^="mailto"]').forEach(a=>a.target='_top');
+render();typeLoop();
+}
+</script>
+</body>
+</html>
