@@ -4,8 +4,7 @@ const title = "Lamia Al-Rashedi — Generative AI & Cybersecurity";
 const description =
   "Portfolio of Lamia Al-Rashedi, a Generative AI student at Prince Musaed bin Abdulrahman University with hands-on cybersecurity training.";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+// The home route sets its own og:image (public/og.jpg, the profile card).
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -15,6 +14,10 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://lamia-alrashedi.lovable.app/og.jpg?v=2" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: "https://lamia-alrashedi.lovable.app/og.jpg?v=2" },
     ],
   }),
   component: Index,
