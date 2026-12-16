@@ -131,7 +131,7 @@ main{max-width:1240px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 40px;displ
     <div class="chips"><span data-en="18+ Certificates" data-ar="+18 شهادة">18+ Certificates</span><span data-en="University AI Projects" data-ar="مشاريع جامعية">University AI Projects</span><span data-en="Cybersecurity Training" data-ar="تدريب في الأمن السيبراني">Cybersecurity Training</span></div>
     <div class="row">
       <a class="cta" href="#certificates" data-en="View certificates" data-ar="عرض الشهادات" style="display:inline-flex;align-items:center">View certificates</a>
-      <a class="pill pinb" href="#write"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-4-5 5M9 15l-4-4 2-2 5 1 4-4 1-3z"/></svg><span data-en="Pin board" data-ar="لوحة الدبابيس">Pin board</span></a>
+      <a class="pill pinb" href="#write"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-4-5 5M9 15l-4-4 2-2 5 1 4-4 1-3z"/></svg><span data-en="Notes board" data-ar="لوحة الملاحظات">Notes board</span></a>
     </div>
   </div>
   </div>
@@ -162,7 +162,7 @@ main{max-width:1240px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 40px;displ
 <style>
 .msg-h{display:flex;align-items:center;gap:12px}
 .msg-h img{width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid #fff;box-shadow:0 0 14px rgba(201,79,134,.2)}
-.heart{position:absolute;top:16px;inset-inline-end:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#1d1d1d;display:grid;place-items:center;transition:transform .2s}
+.heart{position:absolute;top:16px;inset-inline-end:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#ffe3f0);color:#c24f84;box-shadow:0 4px 10px rgba(151,109,124,.2);display:grid;place-items:center;transition:transform .2s}
 .heart.on{background:var(--pk);color:#fff;transform:scale(1.1)}
 .bubble{margin-top:14px;padding:14px 16px;border-radius:18px;border-start-start-radius:4px;background:rgba(255,255,255,.5);font-size:14px;line-height:1.65;color:#6d4a5a}
 </style>
@@ -346,9 +346,9 @@ h2{margin:6px 0 0;font:italic 400 clamp(28px,3.4vw,40px)/1.1 "Playfair Display",
 <section class="card s3 rv" id="write">
   <div class="wr">
     <div>
-      <div class="lbl" data-en="Pin board" data-ar="لوحة الدبابيس">Pin board</div>
+      <div class="lbl" data-en="Notes board" data-ar="لوحة الملاحظات">Notes board</div>
       <h2 data-en="Leave me a note" data-ar="اترك لي كلمة">Leave me a note</h2>
-      <p data-en="Write a kind word, a question or an opportunity — it gets pinned to the board as a sticker." data-ar="اكتب كلمة حلوة أو سؤال أو فرصة، وتتثبّت على اللوحة كستيكر."></p>
+      <p data-en="Write a kind word or a question — it shows up on the notes board as a sticker for everyone to see." data-ar="اكتب كلمة حلوة أو سؤال، وتطلع على لوحة الملاحظات كستيكر يشوفه الكل."></p>
       <form id="wf">
         <textarea id="wm" required maxlength="220" placeholder="Write something nice…" data-ph-en="Write something nice…" data-ph-ar="اكتب كلمة حلوة…"></textarea>
         <input id="wn" maxlength="40" autocomplete="name" placeholder="Your name (optional)" data-ph-en="Your name (optional)" data-ph-ar="اسمك (اختياري)">
@@ -357,12 +357,45 @@ h2{margin:6px 0 0;font:italic 400 clamp(28px,3.4vw,40px)/1.1 "Playfair Display",
           <button type="button" class="kind" data-k="tape" aria-label="Taped paper"><img src="s-tape.webp" alt=""></button>
           <button type="button" class="kind" data-k="star" aria-label="Paper with star"><img src="s-star.webp" alt=""></button>
         </div>
-        <div><button class="send" type="submit" id="pin" data-en="Pin it 📌" data-ar="ثبّتها 📌">Pin it 📌</button></div>
+        <div><button class="send" type="submit" id="pin" data-en="Add my note ♡" data-ar="أضف ملاحظتي ♡">Add my note ♡</button></div>
         <div class="ok" id="wo" aria-live="polite"></div>
         <div class="reply" id="reply" hidden><img src="avatar.jpg?v=6" alt=""><div><span class="rn" data-en="Lamia" data-ar="لمياء">Lamia</span><p id="rt"></p></div></div>
       </form>
     </div>
     <div class="board" id="board"><div class="bempty" id="bempty" data-en="Loading the board…" data-ar="جارٍ تحميل اللوحة…">Loading the board…</div></div>
+  </div>
+</section>
+
+<style>
+.pv2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
+@media(max-width:900px){.pv2{grid-template-columns:minmax(0,1fr)}}
+.pv2 p{color:#6d4a5a;margin:10px 0 0}
+.pv2 form{display:grid;gap:10px}
+.pv2 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:600px){.pv2 .two{grid-template-columns:minmax(0,1fr)}}
+.pv2 input,.pv2 textarea{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:16px;padding:14px 16px;outline:none;transition:border-color .2s}
+.pv2 input:focus,.pv2 textarea:focus{border-color:var(--pk)}
+.pv2 textarea{min-height:130px;resize:vertical}
+.lock{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;color:var(--mute)}
+</style>
+<section class="card s3 rv" id="private">
+  <div class="pv2">
+    <div>
+      <div class="lbl" data-en="Private message" data-ar="رسالة خاصة">Private message</div>
+      <h2 data-en="Send me something privately" data-ar="أرسل لي رسالة خاصة">Send me something privately</h2>
+      <p data-en="Only I will read this. It goes straight to my email and never shows on the notes board." data-ar="ما يقرأها أحد غيري، توصل على إيميلي مباشرة وما تطلع على لوحة الملاحظات."></p>
+      <span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-en="Private — only Lamia sees it" data-ar="خاصة، لمياء بس تشوفها">Private — only Lamia sees it</span></span>
+    </div>
+    <form id="pf">
+      <div class="two">
+        <input id="pn" maxlength="60" autocomplete="name" placeholder="Your name" data-ph-en="Your name" data-ph-ar="اسمك">
+        <input id="pe" type="email" maxlength="120" autocomplete="email" placeholder="Your email (so I can reply)" data-ph-en="Your email (so I can reply)" data-ph-ar="إيميلك (عشان أرد عليك)">
+      </div>
+      <textarea id="pmsg" required maxlength="3000" placeholder="Your message…" data-ph-en="Your message…" data-ph-ar="رسالتك…"></textarea>
+      <input id="phon" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <div><button class="send" type="submit" id="psend" data-en="Send privately 🔒" data-ar="أرسلها بخصوصية 🔒">Send privately 🔒</button></div>
+      <div class="ok" id="pok" aria-live="polite"></div>
+    </form>
   </div>
 </section>
 
@@ -576,6 +609,15 @@ else (async()=>{const tm=setTimeout(()=>{if(state=='load'){state='off';drawBoard
  try{const u=await claude.use('user');if(u){owner=!!(await u.isOwner());const w=await u.can('data.write');if(w===false)$('#wo').textContent=W[L].ro}}catch(e){}
  db.collection('notes').orderBy('t','desc').limit(80).onSnapshot(sn=>{if(!sn.metadata.fromCache){clearTimeout(tm)}state='on';notes=sn.docs.map(d=>({id:d.id,...d.data()})).filter(n=>typeof n.m=='string');drawBoard()},()=>{clearTimeout(tm);state='off';drawBoard()});
 })();
+const PW={en:{ok:"Sent! Your message went privately to Lamia's email ♡",err:"Couldn't send it — please try again, or email lamia16160@gmail.com.",off:"Sending isn't available here. Please email lamia16160@gmail.com."},ar:{ok:"تم! وصلت رسالتك لإيميل لمياء بشكل خاص ♡",err:"ما قدرنا نرسلها، حاول مرة ثانية أو راسلني على lamia16160@gmail.com.",off:"الإرسال ما يشتغل هنا. راسلني على lamia16160@gmail.com."}};
+$('#pf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pmsg').value.trim();if(!m||$('#phon').value)return;
+ if(!SB){$('#pok').textContent=PW[L].off;return}
+ $('#psend').disabled=true;$('#pok').textContent='';
+ try{const r=await fetch('https://formsubmit.co/ajax/lamia16160@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:$('#pn').value.trim().slice(0,60)||'—',email:$('#pe').value.trim().slice(0,120)||'—',message:m.slice(0,3000),_subject:'رسالة خاصة من موقعك | Private message from your website',_template:'box',_captcha:'false'})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw 0;
+  $('#pmsg').value='';$('#pn').value='';$('#pe').value='';$('#pok').textContent=PW[L].ok}
+ catch(err){$('#pok').textContent=PW[L].err}
+ $('#psend').disabled=false});
 document.querySelectorAll('a[href^="http"],a[href^="mailto"]').forEach(a=>a.target='_top');
 render();typeLoop();
 }
