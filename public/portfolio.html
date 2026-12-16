@@ -386,8 +386,8 @@ h2{margin:6px 0 0;font:italic 400 clamp(28px,3.4vw,40px)/1.1 "Playfair Display",
     </div>
     <form id="pf">
       <div class="two">
-        <input id="pn" maxlength="60" autocomplete="name" placeholder="Your name" data-ph-en="Your name" data-ph-ar="اسمك">
-        <input id="pe" type="email" maxlength="120" autocomplete="email" placeholder="Your email (so I can reply)" data-ph-en="Your email (so I can reply)" data-ph-ar="إيميلك (عشان أرد عليك)">
+        <input id="pn" maxlength="60" autocomplete="name" placeholder="Your name (optional)" data-ph-en="Your name (optional)" data-ph-ar="اسمك (اختياري)">
+        <input id="pe" type="email" maxlength="120" autocomplete="email" placeholder="Your email (optional)" data-ph-en="Your email (optional)" data-ph-ar="إيميلك (اختياري)">
       </div>
       <textarea id="pmsg" required maxlength="3000" placeholder="Your message…" data-ph-en="Your message…" data-ph-ar="رسالتك…"></textarea>
       <input id="phon" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
@@ -607,13 +607,13 @@ else (async()=>{const tm=setTimeout(()=>{if(state=='load'){state='off';drawBoard
  try{const u=await claude.use('user');if(u){owner=!!(await u.isOwner());const w=await u.can('data.write');if(w===false)$('#wo').textContent=W[L].ro}}catch(e){}
  db.collection('notes').orderBy('t','desc').limit(80).onSnapshot(sn=>{if(!sn.metadata.fromCache){clearTimeout(tm)}state='on';notes=sn.docs.map(d=>({id:d.id,...d.data()})).filter(n=>typeof n.m=='string');drawBoard()},()=>{clearTimeout(tm);state='off';drawBoard()});
 })();
-const PW={en:{ok:"Your email app is opening with your message — just press send ♡",err:"Couldn't send it — please try again, or email lamia16160@gmail.com.",off:"Sending isn't available here. Please email lamia16160@gmail.com."},ar:{ok:"ينفتح لك برنامج الإيميل ورسالتك جاهزة، اضغط إرسال وتوصلني ♡",err:"ما قدرنا نرسلها، حاول مرة ثانية أو راسلني على lamia16160@gmail.com.",off:"الإرسال ما يشتغل هنا. راسلني على lamia16160@gmail.com."}};
+const PW={en:{ok:"Sent! Your message reached Lamia ♡",err:"Couldn't send it — please try again, or email lamia16160@gmail.com.",off:"Sending isn't available here. Please email lamia16160@gmail.com."},ar:{ok:"تم! وصلت رسالتك للمياء ♡",err:"ما قدرنا نرسلها، حاول مرة ثانية أو راسلني على lamia16160@gmail.com.",off:"الإرسال ما يشتغل هنا. راسلني على lamia16160@gmail.com."}};
 $('#pf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pmsg').value.trim();if(!m||$('#phon').value)return;
  if(!SB){$('#pok').textContent=PW[L].off;return}
  $('#psend').disabled=true;$('#pok').textContent='';
  const pd={name:$('#pn').value.trim().slice(0,60),email:$('#pe').value.trim().slice(0,120),message:m.slice(0,3000)};
  try{const r=await fetch(SB.url+'/rest/v1/private_messages',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(pd)});if(!r.ok)throw 0;
-  try{const sub=L=='en'?'Private message from your website':'رسالة خاصة من موقعك';const body=pd.message+'\n\n— '+(pd.name||(L=='en'?'Visitor':'زائر'))+(pd.email?' ('+pd.email+')':'');const ml=document.createElement('a');ml.target='_top';ml.href='mailto:lamia16160@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);document.body.append(ml);ml.click();ml.remove()}catch(x){}
+  try{fetch('https://api.web3forms.com/submit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'d4954c3e-4c10-41bb-a886-b68abcfd32d4',subject:'رسالة خاصة من موقعك | Private message from your website',from_name:'Lamia Portfolio',name:pd.name||'—',reply_email:pd.email||'—',message:pd.message})}).catch(()=>{})}catch(x){}
   $('#pmsg').value='';$('#pn').value='';$('#pe').value='';$('#pok').textContent=PW[L].ok}
  catch(err){$('#pok').textContent=PW[L].err}
  $('#psend').disabled=false});
