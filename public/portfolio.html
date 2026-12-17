@@ -149,15 +149,8 @@ main{max-width:1240px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 40px;displ
 .more:hover{color:var(--ink)}
 .extra{display:none}.extra.show{display:flex}
 </style>
-<a class="card rv" href="#reach" id="contact">
-  <div class="lbl on"><span class="dot"></span><span data-en="Online…" data-ar="متصلة…">Online…</span></div>
-  <div class="on-row"><img src="avatar.jpg?v=10" alt=""><div style="flex:1"><div class="it" style="font-size:20px" data-en="Lamia Al-Rashedi" data-ar="لمياء الرشيدي">Lamia Al-Rashedi</div><div style="color:var(--mute);font-size:14px" data-en="Available to connect" data-ar="متاحة للتواصل">Available to connect</div></div><span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></span></div>
-</a>
 
-<section class="card rv">
-  <div class="lbl"><span data-en="Interests" data-ar="اهتماماتي">Interests</span></div>
-  <ul class="ppl" id="ints"></ul>
-</section>
+
 
 <style>
 .msg-h{display:flex;align-items:center;gap:12px}
@@ -166,10 +159,11 @@ main{max-width:1240px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 40px;displ
 .heart.on{background:var(--pk);color:#fff;transform:scale(1.1)}
 .bubble{margin-top:14px;padding:14px 16px;border-radius:18px;border-start-start-radius:4px;background:rgba(255,255,255,.5);font-size:14px;line-height:1.65;color:#4a5270}
 </style>
-<section class="card rv" id="about">
+<style>#about{display:flex;flex-direction:column;justify-content:center}#about .bubble{font-size:15.5px;line-height:1.75}</style>
+<section class="card r2 rv" id="about">
   <button class="heart" id="heart" aria-label="Like"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7 4.5c2 0 3.5 1.1 5 2.8 1.5-1.7 3-2.8 5-2.8 3.6 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
   <div class="msg-h"><img src="avatar.jpg?v=10" alt=""><div style="font-size:13px;color:var(--mute)"><span data-en="New message from" data-ar="رسالة جديدة من">New message from</span><br><span style="color:var(--ink)">@lamia.alrashedi</span></div></div>
-  <p class="bubble" data-en="I'm a Generative AI student at Prince Musaed bin Abdulrahman University (PMAU), genuinely passionate about building intelligent things that make a real difference. Through my university projects I've turned ideas into working AI products — most recently Brainify, an AI platform that helps brands review and create marketing content — and every project made me hungrier to learn more. My hands-on training in the Cybersecurity Department at Majmaah University showed me how AI and security meet in the real world, and I'm driven to grow at exactly that intersection." data-ar="طالبة ذكاء اصطناعي توليدي في جامعة الأمير مساعد بن عبدالرحمن (PMAU)، شغوفة ببناء حلول ذكية تصنع فرقًا حقيقيًا. حوّلت أفكاري في مشاريعي الجامعية إلى منتجات ذكاء اصطناعي حقيقية، آخرها Brainify، منصة تساعد العلامات التجارية على تقييم محتواها التسويقي وكتابته، وكل مشروع زادني شغفًا للتعلّم أكثر. وتدريبي العملي في إدارة الأمن السيبراني بجامعة المجمعة عرّفني كيف يلتقي الذكاء الاصطناعي بالأمن في الواقع، وطموحي أن أتميّز في هذا المجال."></p>
+  <p class="bubble" data-en="Generative AI student at Prince Musaed bin Abdulrahman University (PMAU) with hands-on cybersecurity training. I build practical AI solutions with large language models, AI agents and prompt engineering, grounded in machine learning. My focus is where AI meets security — ethical hacking, data privacy, and intelligent systems that are safe and trustworthy." data-ar="طالبة ذكاء اصطناعي توليدي في جامعة الأمير مساعد بن عبدالرحمن، ولدي تدريب عملي في الأمن السيبراني. أبني حلولاً عملية بالذكاء الاصطناعي باستخدام النماذج اللغوية الكبيرة ووكلاء الذكاء الاصطناعي وهندسة الأوامر، على أساس متين في تعلّم الآلة. أركّز على نقطة التقاء الذكاء الاصطناعي بالأمن: الاختراق الأخلاقي وخصوصية البيانات، وبناء أنظمة ذكية آمنة وموثوقة."></p>
 </section>
 
 <style>
@@ -197,7 +191,7 @@ main{max-width:1240px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 40px;displ
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tags span{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
 </style>
-<section class="card xp rv" id="experience">
+<section class="card xp r2 rv" id="experience">
   <div class="cal"><div class="d" id="cd"></div><div><div class="m" id="cm"></div><div style="font-size:12px;color:var(--mute)" id="cy"></div></div></div>
   <div class="lbl" style="margin-top:18px"><span data-en="Experience" data-ar="الخبرات">Experience</span></div>
   <h3 data-en="Cybersecurity Trainee" data-ar="متدربة أمن سيبراني">Cybersecurity Trainee</h3>
@@ -403,7 +397,7 @@ footer.card{display:flex;align-items:center;justify-content:space-between;gap:16
 <section class="card s3 rv" id="reach" dir="ltr" lang="en">
   <div class="lbl"><span>Contact</span></div>
   <h2>Let’s connect</h2>
-  <div class="cts"><a class="ct" href="mailto:lamia16160@gmail.com"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span><span><b>Email</b><small>lamia16160@gmail.com</small></span></a><a class="ct" href="tel:+966558016160"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><b>Phone</b><small><span dir="ltr">055 801 6160</span></small></span></a><a class="ct" href="https://wa.me/966558016160" target="_blank" rel="noopener"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.4 2.3 2.2 4.1 4.5 4.5l1.2-1.2 1.8.8-.4 1.6c-3.6.4-7.3-3.3-6.9-6.9l1.6-.4.8 1.8z"/></svg></span><span><b>WhatsApp</b><small><span dir="ltr">055 801 6160</span></small></span></a><a class="ct" href="https://www.linkedin.com/in/lamia-alrashedi-160981381" target="_blank" rel="noopener"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span><span><b>LinkedIn</b><small>Lamia Alrashedi</small></span></a><a class="ct" href="https://github.com/lamia098" target="_blank" rel="noopener"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2.5M15 22v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.4 0C6 1.3 4.9 1.6 4.9 1.6a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 3.4 8.8c0 5.1 3 6.3 6 6.6a3 3 0 0 0-.9 2.4V22"/></svg></span><span><b>GitHub</b><small>lamia098</small></span></a></div>
+  <div class="cts"><a class="ct" href="mailto:lamia16160@gmail.com"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span><span><b>Email</b><small>lamia16160@gmail.com</small></span></a><a class="ct" href="https://wa.me/966558016160" target="_blank" rel="noopener"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.4 2.3 2.2 4.1 4.5 4.5l1.2-1.2 1.8.8-.4 1.6c-3.6.4-7.3-3.3-6.9-6.9l1.6-.4.8 1.8z"/></svg></span><span><b>WhatsApp</b><small><span dir="ltr">055 801 6160</span></small></span></a><a class="ct" href="https://www.linkedin.com/in/lamia-alrashedi-160981381" target="_blank" rel="noopener"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span><span><b>LinkedIn</b><small>Lamia Alrashedi</small></span></a><a class="ct" href="https://github.com/lamia098" target="_blank" rel="noopener"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2.5M15 22v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.4 0C6 1.3 4.9 1.6 4.9 1.6a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 3.4 8.8c0 5.1 3 6.3 6 6.6a3 3 0 0 0-.9 2.4V22"/></svg></span><span><b>GitHub</b><small>lamia098</small></span></a></div>
 </section>
 
 
@@ -554,7 +548,7 @@ function render(){document.documentElement.lang=L;document.documentElement.dir=L
 document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[L]);
 document.querySelectorAll('[data-ph-en]').forEach(e=>e.placeholder=e.dataset[L=='en'?'phEn':'phAr']);
 $('#en').classList.toggle('on',L=='en');$('#ar').classList.toggle('on',L=='ar');
-$('#ints').innerHTML=I.map(x=>`<li><span class="ic">${PS(x[2])}</span><span>${esc(x[L=='en'?0:1])}</span></li>`).join('');
+if($('#ints'))$('#ints').innerHTML=I.map(x=>`<li><span class="ic">${PS(x[2])}</span><span>${esc(x[L=='en'?0:1])}</span></li>`).join('');
 $('#top4').innerHTML=[0,2,3,5].map(i=>`<li data-i="${i}"><img class="th" src="${src(i)}" alt=""><span class="t">${esc(C[i][L=='en'?0:1])}<span class="i">${esc(C[i][L=='en'?2:3])}</span></span><span class="arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></span></li>`).join('');
 const d=new Date();$('#cd').textContent=d.getDate();$('#cm').textContent=d.toLocaleDateString(L=='en'?'en-US':'ar-SA-u-ca-gregory',{month:'long'});$('#cy').textContent=d.getFullYear();
 $('#sk').innerHTML=K.map(k=>`<div><b>${esc(k[L=='en'?0:1])}</b>${k[2].map(t=>`<span>${esc(t)}</span>`).join('')}</div>`).join('');
