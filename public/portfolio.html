@@ -395,45 +395,21 @@ footer.card{display:flex;align-items:center;justify-content:space-between;gap:16
 .ct b{display:block;font-size:14px}.ct small{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ct>span:last-child{min-width:0}
 </style>
-<section class="card s3 rv" id="reach">
-  <div class="lbl"><span data-en="Contact" data-ar="تواصل معي">Contact</span></div>
-  <h2 data-en="Let’s connect" data-ar="تواصل معي">Let’s connect</h2>
-  <div class="cts"><button type="button" class="ct" id="popen"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b data-en="Private message" data-ar="رسالة خاصة">Private message</b><small data-en="Write to me directly" data-ar="اكتب لي مباشرة">Write to me directly</small></span></button><a class="ct" href="mailto:lamia16160@gmail.com"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span><span><b data-en="Email" data-ar="الإيميل">Email</b><small>lamia16160@gmail.com</small></span></a><a class="ct" href="tel:+966558016160"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><b data-en="Phone" data-ar="الجوال">Phone</b><small><span dir="ltr">055 801 6160</span></small></span></a><a class="ct" href="https://wa.me/966558016160" target="_blank" rel="noopener"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.4 2.3 2.2 4.1 4.5 4.5l1.2-1.2 1.8.8-.4 1.6c-3.6.4-7.3-3.3-6.9-6.9l1.6-.4.8 1.8z"/></svg></span><span><b data-en="WhatsApp" data-ar="واتساب">WhatsApp</b><small><span dir="ltr">055 801 6160</span></small></span></a><a class="ct" href="https://www.linkedin.com/in/lamia-alrashedi-160981381" target="_blank" rel="noopener"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span><span><b data-en="LinkedIn" data-ar="لينكدإن">LinkedIn</b><small>Lamia Alrashedi</small></span></a><a class="ct" href="https://github.com/lamia098" target="_blank" rel="noopener"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2.5M15 22v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.4 0C6 1.3 4.9 1.6 4.9 1.6a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 3.4 8.8c0 5.1 3 6.3 6 6.6a3 3 0 0 0-.9 2.4V22"/></svg></span><span><b data-en="GitHub" data-ar="GitHub">GitHub</b><small>lamia098</small></span></a></div>
-</section>
 <style>
-button.ct{font:inherit;text-align:start;cursor:pointer;width:100%}
-.pmod{position:fixed;inset:0;z-index:60;background:rgba(20,25,40,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
-.pmod[hidden]{display:none}
-.pbox{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:26px;padding:26px;background:linear-gradient(180deg,#f6f7fc,#e4e6f3);border:1px solid #fff;box-shadow:0 30px 60px rgba(20,25,40,.35)}
-.pbox h2{margin:12px 0 16px}
-.pbox form{display:grid;gap:10px}
-.pbox .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-@media(max-width:600px){.pbox .two{grid-template-columns:minmax(0,1fr)}}
-.pbox input,.pbox textarea{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:16px;padding:14px 16px;outline:none}
-.pbox input:focus,.pbox textarea:focus{border-color:var(--pk)}
-.pbox textarea{min-height:130px;resize:vertical}
-.pclose{position:absolute;top:14px;inset-inline-end:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-size:14px}
+#reach,#reach *,footer.card,footer.card *{font-family:Manrope,system-ui,sans-serif}
+#reach h2{font:italic 400 clamp(28px,3.4vw,40px)/1.1 "Playfair Display",serif!important}
+#reach .lbl{letter-spacing:.1em!important;font-size:11.5px!important;padding:5px 16px 5px 6px!important}
 </style>
-<div class="pmod" id="pmod" hidden role="dialog" aria-modal="true" aria-labelledby="pmt">
-  <div class="pbox">
-    <button type="button" class="pclose" id="pclose" aria-label="Close">✕</button>
-    <div class="lbl"><span data-en="Private message" data-ar="رسالة خاصة">Private message</span></div>
-    <h2 id="pmt" data-en="Send me something privately" data-ar="أرسل لي رسالة خاصة">Send me something privately</h2>
-    <form id="pf">
-      <div class="two">
-        <input id="pn" maxlength="60" autocomplete="name" placeholder="Your name (optional)" data-ph-en="Your name (optional)" data-ph-ar="اسمك (اختياري)">
-        <input id="pe" type="email" maxlength="120" autocomplete="email" placeholder="Your email (optional)" data-ph-en="Your email (optional)" data-ph-ar="إيميلك (اختياري)">
-      </div>
-      <textarea id="pmsg" required maxlength="3000" placeholder="Your message…" data-ph-en="Your message…" data-ph-ar="رسالتك…"></textarea>
-      <input id="phon" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-      <div><button class="send" type="submit" id="psend" data-en="Send privately 🔒" data-ar="أرسلها بخصوصية 🔒">Send privately 🔒</button></div>
-      <div class="ok" id="pok" aria-live="polite"></div>
-    </form>
-  </div>
-</div>
-<footer class="card s3 rv">
-  <span data-en="© 2026 Lamia Al-Rashedi" data-ar="© 2026 لمياء الرشيدي">© 2026 Lamia Al-Rashedi</span>
-  <span data-en="Generative AI • Cybersecurity" data-ar="ذكاء اصطناعي توليدي • أمن سيبراني">Generative AI • Cybersecurity</span>
+<section class="card s3 rv" id="reach" dir="ltr" lang="en">
+  <div class="lbl"><span>Contact</span></div>
+  <h2>Let’s connect</h2>
+  <div class="cts"><a class="ct" href="mailto:lamia16160@gmail.com"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span><span><b>Email</b><small>lamia16160@gmail.com</small></span></a><a class="ct" href="tel:+966558016160"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><b>Phone</b><small><span dir="ltr">055 801 6160</span></small></span></a><a class="ct" href="https://wa.me/966558016160" target="_blank" rel="noopener"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.4 2.3 2.2 4.1 4.5 4.5l1.2-1.2 1.8.8-.4 1.6c-3.6.4-7.3-3.3-6.9-6.9l1.6-.4.8 1.8z"/></svg></span><span><b>WhatsApp</b><small><span dir="ltr">055 801 6160</span></small></span></a><a class="ct" href="https://www.linkedin.com/in/lamia-alrashedi-160981381" target="_blank" rel="noopener"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span><span><b>LinkedIn</b><small>Lamia Alrashedi</small></span></a><a class="ct" href="https://github.com/lamia098" target="_blank" rel="noopener"><span class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2.5M15 22v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.4 0C6 1.3 4.9 1.6 4.9 1.6a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 3.4 8.8c0 5.1 3 6.3 6 6.6a3 3 0 0 0-.9 2.4V22"/></svg></span><span><b>GitHub</b><small>lamia098</small></span></a></div>
+</section>
+
+
+<footer class="card s3 rv" dir="ltr" lang="en">
+  <span>© 2026 Lamia Al-Rashedi</span>
+  <span>Generative AI • Cybersecurity</span>
   <span class="ln"></span>
 </footer>
 </main>
@@ -635,18 +611,7 @@ else (async()=>{const tm=setTimeout(()=>{if(state=='load'){state='off';drawBoard
  try{const u=await claude.use('user');if(u){owner=!!(await u.isOwner());const w=await u.can('data.write');if(w===false)$('#wo').textContent=W[L].ro}}catch(e){}
  db.collection('notes').orderBy('t','desc').limit(80).onSnapshot(sn=>{if(!sn.metadata.fromCache){clearTimeout(tm)}state='on';notes=sn.docs.map(d=>({id:d.id,...d.data()})).filter(n=>typeof n.m=='string');drawBoard()},()=>{clearTimeout(tm);state='off';drawBoard()});
 })();
-const PW={en:{ok:"Sent! Your message reached Lamia ♡",err:"Couldn't send it — please try again, or email lamia16160@gmail.com.",off:"Sending isn't available here. Please email lamia16160@gmail.com."},ar:{ok:"تم! وصلت رسالتك للمياء ♡",err:"ما قدرنا نرسلها، حاول مرة ثانية أو راسلني على lamia16160@gmail.com.",off:"الإرسال ما يشتغل هنا. راسلني على lamia16160@gmail.com."}};
-$('#pf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pmsg').value.trim();if(!m||$('#phon').value)return;
- if(!SB){$('#pok').textContent=PW[L].off;return}
- $('#psend').disabled=true;$('#pok').textContent='';
- const pd={name:$('#pn').value.trim().slice(0,60),email:$('#pe').value.trim().slice(0,120),message:m.slice(0,3000)};
- try{const r=await fetch(SB.url+'/rest/v1/private_messages',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(pd)});if(!r.ok)throw 0;
-  try{fetch('https://api.web3forms.com/submit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'d4954c3e-4c10-41bb-a886-b68abcfd32d4',subject:'رسالة خاصة من موقعك | Private message from your website',from_name:'Lamia Portfolio',name:pd.name||'—',reply_email:pd.email||'—',message:pd.message})}).catch(()=>{})}catch(x){}
-  $('#pmsg').value='';$('#pn').value='';$('#pe').value='';$('#pok').textContent=PW[L].ok}
- catch(err){$('#pok').textContent=PW[L].err}
- $('#psend').disabled=false});
-const pm=$('#pmod');const pOpen=()=>{pm.hidden=false;setTimeout(()=>$('#pmsg').focus(),50)};const pClose=()=>{pm.hidden=true};
-$('#popen').onclick=pOpen;$('#pclose').onclick=pClose;pm.addEventListener('click',e=>{if(e.target===pm)pClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!pm.hidden)pClose()});
+
 document.querySelectorAll('a[href^="http"],a[href^="mailto"]').forEach(a=>a.target='_top');
 render();typeLoop();
 }
