@@ -347,7 +347,7 @@ h2{margin:6px 0 0;font:italic 400 clamp(28px,3.4vw,40px)/1.1 "Playfair Display",
         <textarea id="wm" required maxlength="500" placeholder="Write something nice…" data-ph-en="Write something nice…" data-ph-ar="اكتب كلمة حلوة…"></textarea>
         <div class="cnt" id="wc" aria-live="polite">0 / 500</div>
         <input id="wn" maxlength="40" autocomplete="name" placeholder="Your name (optional)" data-ph-en="Your name (optional)" data-ph-ar="اسمك (اختياري)">
-        <div class="opts" id="opts">
+        <div class="opts" id="opts" hidden>
           <button type="button" class="kind on" data-k="heart" aria-label="Lace heart"><img src="s-heart.webp" alt=""></button>
           <button type="button" class="kind" data-k="tape" aria-label="Taped paper"><img src="s-tape.webp" alt=""></button>
           <button type="button" class="kind" data-k="star" aria-label="Paper with star"><img src="s-star.webp" alt=""></button>
@@ -483,10 +483,17 @@ h2{color:#2f3650}
 .nt.s-heart>div{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical}
 .kind{width:96px;height:96px;display:grid;place-items:center;overflow:hidden}
 .kind img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(40,48,70,.2))}
-/* long notes: big star-paper sticker */
-.nt.stk.s-long{width:310px;max-width:100%;aspect-ratio:auto;min-height:380px;padding:76px 44px 46px;background-image:url(s-star.webp);font-size:14px;line-height:1.65;color:#3a3440}
-.nt.stk.s-long>div{max-height:none;overflow:visible;display:block;-webkit-line-clamp:unset;white-space:pre-line}
-.nt.stk.s-long b{margin-top:10px}
+/* size stickers (by length) */
+.nt.stk.z{align-self:flex-start;font-family:Tajawal,Manrope,sans-serif;font-size:13.5px;line-height:1.6;color:#3d4660;font-weight:500;text-align:center;justify-content:center;filter:drop-shadow(0 8px 12px rgba(40,48,70,.22))}
+.nt.stk.z>div{max-height:none;display:block;-webkit-line-clamp:unset;white-space:pre-line;overflow:visible}
+.nt.stk.z b{font-family:inherit;font-size:.9em;font-weight:700;color:#6b7391;opacity:1;margin-top:8px}
+.nt.stk.z.wrap{justify-content:flex-start}
+.nt.stk.z.wrap>div::before{content:"";float:left;width:var(--cw);height:var(--ch)}
+.nt.z-sm{width:200px;aspect-ratio:436/410;padding:68px 24px 22px 30px;background-image:url(n-sm.webp)}
+.nt.z-md{width:380px;max-width:100%;aspect-ratio:656/448;padding:42px 48px 42px 52px;background-image:url(n-md.webp);--cw:44px;--ch:70px}
+.nt.z-lg{width:320px;max-width:100%;aspect-ratio:536/754;padding:44px 50px 40px 54px;background-image:url(n-lg.webp);--cw:56px;--ch:80px}
+.nt.stk.z.grow{aspect-ratio:auto;background:none;border-style:solid;border-image:url(n-lg.webp) 215 55 95 66 fill round;padding:0 16px 14px 16px;justify-content:flex-start}
+.opts[hidden]{display:none}
 .cnt{justify-self:end;margin-top:-6px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;direction:ltr}
 .cnt.hi{color:#b0476a;font-weight:600}
 </style>
@@ -581,7 +588,7 @@ const io=new IntersectionObserver(es=>es.forEach((en,k)=>{if(en.isIntersecting){
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
 const W={en:{empty:"No notes yet — be the first to pin one!",off:"The board can't be reached right now. You can email me at lamia16160@gmail.com.",ro:"Only invited guests can pin notes here. You can email me at lamia16160@gmail.com.",ok:"Your note arrived and it's now on the board.\nThank you for your lovely presence ♡",err:"Couldn't pin your note — please try again.",full:"The board is full right now."},ar:{empty:"ما فيه رسائل للحين، كن أول من يثبّت كلمة!",off:"ما قدرنا نوصل للوحة الحين. تقدر تراسلني على lamia16160@gmail.com.",ro:"تثبيت الرسائل هنا للضيوف المدعوين فقط. تقدر تراسلني على lamia16160@gmail.com.",ok:"وصلت كلمتك وصارت على اللوحة\nشكرًا لوجودك اللطيف ♡",err:"ما قدرنا نثبّت رسالتك، حاول مرة ثانية.",full:"اللوحة ممتلئة الحين."}};
-let kind='heart',notes=[],dbx=null,owner=false,state='load';
+let kind='star',notes=[],dbx=null,owner=false,state='load';
 const SB=window.SB_CFG||null;
 document.querySelectorAll('#opts .kind').forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll('#opts .kind').forEach(x=>x.classList.toggle('on',x===b))});
 const rot=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))|0;return ((h%9)-4)*1.2+'deg'};
@@ -590,13 +597,26 @@ function drawBoard(){const bd=$('#board');
  bd.innerHTML='';notes.forEach(n=>{const host=mk(n.k,n.m,n.n,n.id);
   if(owner&&dbx){const x=document.createElement('button');x.className='x';x.textContent='✕';x.title='Remove';x.onclick=async()=>{try{await dbx.doc('notes/'+n.id).delete()}catch(e){}};host.append(x)}
   bd.append(host)});fitBoard()}
-function mk(k0,m,nm,id){const k=['heart','tape','star'].includes(k0)?k0:k0=='board3'?'star':'tape';
-  const d=document.createElement('div');d.className='nt stk s-'+k;
+function mk(k0,m,nm,id){const L=[...m].length,z=L<=50?'sm':L<=250?'md':'lg';
+  const d=document.createElement('div');d.className='nt stk z z-'+z;
   const t=document.createElement('div');t.dir='auto';t.textContent=m;d.append(t);if(nm){const b=document.createElement('b');b.dir='auto';b.textContent='— '+nm;d.append(b)}
-  const LIM={heart:60,tape:95,star:95};if(m.length>LIM[k]||(m.match(/\n/g)||[]).length>2)toLong(d,k);
   d.style.setProperty('--r',id?rot(id):'0deg');return d}
-function toLong(d,k){if(d.classList.contains('s-long'))return;d.classList.remove('s-heart','s-tape','s-star');d.classList.add('s-long')}
-function fitBoard(){requestAnimationFrame(()=>document.querySelectorAll('#board .nt.stk:not(.s-long)').forEach(d=>{const t=d.firstChild;if(t&&(t.scrollHeight>t.clientHeight+2||d.scrollHeight>d.clientHeight+2))toLong(d)}))}
+const CLIP={md:[.24,.42],lg:[.34,.28]};
+function fitOne(d){const t=d.firstChild;if(!t)return;let z=(d.className.match(/z-(sm|md|lg)/)||[])[1];if(d.dataset.z)z=d.dataset.z;else d.dataset.z=z;
+ d.classList.remove('wrap','grow','z-sm','z-md','z-lg');d.classList.add('z-'+z);['borderWidth','fontSize'].forEach(k=>d.style[k]='');t.style.marginTop='';d.style.transform='none';d.style.animation='none';
+ const over=()=>d.scrollHeight>d.clientHeight+1;
+ const place=()=>{d.classList.remove('wrap');t.style.marginTop='';if(!CLIP[z]||!t.firstChild)return;const cs=getComputedStyle(d),R=d.getBoundingClientRect(),W=d.offsetWidth,H=d.offsetHeight,pl=parseFloat(cs.paddingLeft),pt=parseFloat(cs.paddingTop),cw=Math.max(0,W*CLIP[z][0]-pl+4),ch=Math.max(0,H*CLIP[z][1]-pt+4);
+   const rg=document.createRange();rg.selectNodeContents(t);
+   if([...rg.getClientRects()].some(r=>r.top<R.top+pt+ch&&r.left<R.left+pl+cw)){d.classList.add('wrap');d.style.setProperty('--cw',cw+'px');d.style.setProperty('--ch',ch+'px');
+    const b=t.nextSibling,inner=d.clientHeight-pt-parseFloat(cs.paddingBottom),cont=t.offsetHeight+(b?b.offsetHeight+8:0),dl=Math.max(0,(inner-cont)/2);
+    if(dl>2){t.style.marginTop=dl+'px';d.style.setProperty('--ch',Math.max(0,ch-dl)+'px')}}};
+ const tryFit=()=>{for(const fs of [13.5,13,12.5,12,11.5,11]){d.style.fontSize=fs+'px';place();if(!over())return true}return false};
+ let ok=tryFit();
+ if(!ok&&z=='md'){d.classList.remove('z-md');d.classList.add('z-lg');z='lg';d.style.fontSize='';ok=tryFit()}
+ if(!ok){d.classList.remove('wrap');d.classList.add('grow');d.style.fontSize='12px';const W=d.offsetWidth,k=W/536,bt=215*k,bl=66*k;d.style.borderWidth=bt+'px '+55*k+'px '+95*k+'px '+bl+'px';t.style.marginTop=(44-bt)+'px';d.classList.add('wrap');d.style.setProperty('--cw',Math.max(0,W*.34-bl-16+4)+'px');d.style.setProperty('--ch',Math.max(0,754*.28*k-44+4)+'px')}
+ d.style.transform='';d.style.animation=''}
+function fitBoard(){requestAnimationFrame(()=>document.querySelectorAll('#board .nt.z').forEach(fitOne))}
+addEventListener('resize',()=>{clearTimeout(window._fb);window._fb=setTimeout(fitBoard,200)});if(document.fonts)document.fonts.ready.then(fitBoard);
 const wcU=()=>{const n=$('#wm').value.length;$('#wc').textContent=n+' / 500';$('#wc').classList.toggle('hi',n>=470)};$('#wm').addEventListener('input',wcU);
 async function sbLoad(){try{const r=await fetch(SB.url+'/rest/v1/notes?select=id,m,n,k,t&order=t.desc&limit=80',{headers:{apikey:SB.key}});if(!r.ok)throw 0;const a=await r.json();state='on';notes=a.filter(n=>n&&typeof n.m=='string');drawBoard()}catch(e){if(state=='load'){state='off';drawBoard()}}}
 $('#wf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#wm').value.trim();if(!m)return;
