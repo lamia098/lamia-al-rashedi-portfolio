@@ -483,12 +483,10 @@ h2{color:#2f3650}
 .nt.s-heart>div{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical}
 .kind{width:96px;height:96px;display:grid;place-items:center;overflow:hidden}
 .kind img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(40,48,70,.2))}
-/* long-note letter sticker */
-.nt.stk.s-long{width:300px;max-width:100%;aspect-ratio:auto;padding:34px 24px 20px 30px;text-align:start;justify-content:flex-start;color:#2f3650;font-size:14px;line-height:26px;border-radius:6px 6px 10px 6px;background:linear-gradient(90deg,transparent 18px,rgba(212,130,160,.35) 18px 19px,transparent 19px),repeating-linear-gradient(180deg,transparent 0 25px,rgba(62,72,98,.16) 25px 26px) 0 34px/100% calc(100% - 34px) no-repeat,linear-gradient(180deg,#fbfbff,#eceef8)}
-.nt.stk.s-long::before{content:"";position:absolute;top:-11px;left:50%;width:96px;height:24px;margin-left:-48px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px),rgba(176,180,214,.85);transform:rotate(-3deg);box-shadow:0 2px 4px rgba(40,48,70,.15)}
+/* long notes: big star-paper sticker */
+.nt.stk.s-long{width:310px;max-width:100%;aspect-ratio:auto;min-height:380px;padding:76px 44px 46px;background-image:url(s-star.webp);font-size:14px;line-height:1.65;color:#3a3440}
 .nt.stk.s-long>div{max-height:none;overflow:visible;display:block;-webkit-line-clamp:unset;white-space:pre-line}
-.nt.stk.s-long b{margin-top:8px;text-align:end;line-height:1.4}
-.nt.stk.s-long .ico{position:absolute;bottom:-14px;inset-inline-start:-14px;width:46px;height:46px;object-fit:contain;transform:rotate(-12deg);filter:drop-shadow(0 3px 4px rgba(40,48,70,.25));pointer-events:none}
+.nt.stk.s-long b{margin-top:10px}
 .cnt{justify-self:end;margin-top:-6px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;direction:ltr}
 .cnt.hi{color:#b0476a;font-weight:600}
 </style>
@@ -597,8 +595,8 @@ function mk(k0,m,nm,id){const k=['heart','tape','star'].includes(k0)?k0:k0=='boa
   const t=document.createElement('div');t.dir='auto';t.textContent=m;d.append(t);if(nm){const b=document.createElement('b');b.dir='auto';b.textContent='— '+nm;d.append(b)}
   const LIM={heart:60,tape:95,star:95};if(m.length>LIM[k]||(m.match(/\n/g)||[]).length>2)toLong(d,k);
   d.style.setProperty('--r',id?rot(id):'0deg');return d}
-function toLong(d,k){if(d.classList.contains('s-long'))return;d.classList.add('s-long');const i=document.createElement('img');i.className='ico';i.src='s-'+k+'.webp';i.alt='';d.append(i)}
-function fitBoard(){requestAnimationFrame(()=>document.querySelectorAll('#board .nt.stk:not(.s-long)').forEach(d=>{const t=d.firstChild;if(t&&(t.scrollHeight>t.clientHeight+2||d.scrollHeight>d.clientHeight+2)){const k=(d.className.match(/s-(heart|tape|star)/)||[])[1]||'tape';toLong(d,k)}}))}
+function toLong(d,k){if(d.classList.contains('s-long'))return;d.classList.remove('s-heart','s-tape','s-star');d.classList.add('s-long')}
+function fitBoard(){requestAnimationFrame(()=>document.querySelectorAll('#board .nt.stk:not(.s-long)').forEach(d=>{const t=d.firstChild;if(t&&(t.scrollHeight>t.clientHeight+2||d.scrollHeight>d.clientHeight+2))toLong(d)}))}
 const wcU=()=>{const n=$('#wm').value.length;$('#wc').textContent=n+' / 220';$('#wc').classList.toggle('hi',n>=200)};$('#wm').addEventListener('input',wcU);
 async function sbLoad(){try{const r=await fetch(SB.url+'/rest/v1/notes?select=id,m,n,k,t&order=t.desc&limit=80',{headers:{apikey:SB.key}});if(!r.ok)throw 0;const a=await r.json();state='on';notes=a.filter(n=>n&&typeof n.m=='string');drawBoard()}catch(e){if(state=='load'){state='off';drawBoard()}}}
 $('#wf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#wm').value.trim();if(!m)return;
