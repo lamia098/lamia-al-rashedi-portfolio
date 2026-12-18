@@ -344,8 +344,8 @@ h2{margin:6px 0 0;font:italic 400 clamp(28px,3.4vw,40px)/1.1 "Playfair Display",
       <h2 data-en="Leave me a note" data-ar="اترك لي كلمة">Leave me a note</h2>
       <p data-en="Write a kind word or a question — it shows up on the notes board as a sticker for everyone to see." data-ar="اكتب كلمة حلوة أو سؤال، وتطلع على لوحة الملاحظات كستيكر يشوفه الكل."></p>
       <form id="wf">
-        <textarea id="wm" required maxlength="220" placeholder="Write something nice…" data-ph-en="Write something nice…" data-ph-ar="اكتب كلمة حلوة…"></textarea>
-        <div class="cnt" id="wc" aria-live="polite">0 / 220</div>
+        <textarea id="wm" required maxlength="500" placeholder="Write something nice…" data-ph-en="Write something nice…" data-ph-ar="اكتب كلمة حلوة…"></textarea>
+        <div class="cnt" id="wc" aria-live="polite">0 / 500</div>
         <input id="wn" maxlength="40" autocomplete="name" placeholder="Your name (optional)" data-ph-en="Your name (optional)" data-ph-ar="اسمك (اختياري)">
         <div class="opts" id="opts">
           <button type="button" class="kind on" data-k="heart" aria-label="Lace heart"><img src="s-heart.webp" alt=""></button>
@@ -597,15 +597,15 @@ function mk(k0,m,nm,id){const k=['heart','tape','star'].includes(k0)?k0:k0=='boa
   d.style.setProperty('--r',id?rot(id):'0deg');return d}
 function toLong(d,k){if(d.classList.contains('s-long'))return;d.classList.remove('s-heart','s-tape','s-star');d.classList.add('s-long')}
 function fitBoard(){requestAnimationFrame(()=>document.querySelectorAll('#board .nt.stk:not(.s-long)').forEach(d=>{const t=d.firstChild;if(t&&(t.scrollHeight>t.clientHeight+2||d.scrollHeight>d.clientHeight+2))toLong(d)}))}
-const wcU=()=>{const n=$('#wm').value.length;$('#wc').textContent=n+' / 220';$('#wc').classList.toggle('hi',n>=200)};$('#wm').addEventListener('input',wcU);
+const wcU=()=>{const n=$('#wm').value.length;$('#wc').textContent=n+' / 500';$('#wc').classList.toggle('hi',n>=470)};$('#wm').addEventListener('input',wcU);
 async function sbLoad(){try{const r=await fetch(SB.url+'/rest/v1/notes?select=id,m,n,k,t&order=t.desc&limit=80',{headers:{apikey:SB.key}});if(!r.ok)throw 0;const a=await r.json();state='on';notes=a.filter(n=>n&&typeof n.m=='string');drawBoard()}catch(e){if(state=='load'){state='off';drawBoard()}}}
 $('#wf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#wm').value.trim();if(!m)return;
  if(!SB&&!dbx){$('#wo').textContent=W[L].ro;return}
  $('#pin').disabled=true;$('#wo').textContent='';$('#reply').hidden=true;
  const nm=$('#wn').value.trim().slice(0,40);
  try{
-  if(SB){const r=await fetch(SB.url+'/rest/v1/notes',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({m:m.slice(0,220),n:nm,k:kind})});if(!r.ok)throw {code:r.status==429?'quota_exceeded':'x'};await sbLoad()}
-  else await dbx.collection('notes').add({m:m.slice(0,220),n:nm,k:kind,t:Date.now()});
+  if(SB){const r=await fetch(SB.url+'/rest/v1/notes',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({m:m.slice(0,500),n:nm,k:kind})});if(!r.ok)throw {code:r.status==429?'quota_exceeded':'x'};await sbLoad()}
+  else await dbx.collection('notes').add({m:m.slice(0,500),n:nm,k:kind,t:Date.now()});
   $('#wm').value='';$('#wn').value='';wcU();$('#wo').textContent='';$('#rt').textContent=W[L].ok;$('#reply').hidden=false;clearTimeout(window._rt);window._rt=setTimeout(()=>$('#reply').hidden=true,9000)}
  catch(err){$('#wo').textContent=err&&err.code=='invalid_argument'?W[L].ro:err&&err.code=='quota_exceeded'?W[L].full:W[L].err}
  $('#pin').disabled=false});
