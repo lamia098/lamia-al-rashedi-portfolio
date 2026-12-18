@@ -489,10 +489,10 @@ h2{color:#2f3650}
 .nt.stk.z b{font-family:inherit;font-size:.9em;font-weight:700;color:#6b7391;opacity:1;margin-top:8px}
 .nt.stk.z.wrap{justify-content:flex-start}
 .nt.stk.z.wrap>div::before{content:"";float:left;width:var(--cw);height:var(--ch)}
-.nt.z-sm{width:200px;aspect-ratio:436/410;padding:66px 30px 24px 34px;background-image:url(n-sm.webp)}
-.nt.z-md{width:380px;max-width:100%;aspect-ratio:656/448;padding:42px 48px 42px 52px;background-image:url(n-md.webp);--cw:44px;--ch:70px}
-.nt.z-lg{width:320px;max-width:100%;aspect-ratio:536/754;padding:44px 50px 40px 54px;background-image:url(n-lg.webp);--cw:56px;--ch:80px}
-.nt.stk.z.grow{aspect-ratio:auto;background:none;border-style:solid;border-image:url(n-lg.webp) 215 55 95 66 fill round;padding:0 16px 14px 16px;justify-content:flex-start}
+.nt.z-sm{width:200px;aspect-ratio:396/422;padding:46px 24px 52px 26px;background-image:url(t-sm.webp)}
+.nt.z-md{width:380px;max-width:100%;aspect-ratio:674/424;padding:50px 34px 50px 38px;background-image:url(t-md.webp)}
+.nt.z-lg{width:320px;max-width:100%;aspect-ratio:542/720;padding:56px 30px 62px 32px;background-image:url(t-lg.webp)}
+.nt.stk.z.grow{aspect-ratio:auto;background:none;border-style:solid;border-image:url(t-lg.webp) 110 50 150 52 fill round;padding:0 6px 0 6px;justify-content:flex-start}
 .opts[hidden]{display:none}
 .cnt{justify-self:end;margin-top:-6px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;direction:ltr}
 .cnt.hi{color:#b0476a;font-weight:600}
@@ -601,10 +601,10 @@ function mk(k0,m,nm,id){const L=[...m].length,z=L<=50?'sm':L<=250?'md':'lg';
   const d=document.createElement('div');d.className='nt stk z z-'+z;
   const t=document.createElement('div');t.dir='auto';t.textContent=m;d.append(t);if(nm){const b=document.createElement('b');b.dir='auto';b.textContent='— '+nm;d.append(b)}
   d.style.setProperty('--r',id?rot(id):'0deg');return d}
-const CLIP={md:[.24,.42],lg:[.34,.28]};
+const CLIP={};
 function fitOne(d){const t=d.firstChild;if(!t)return;let z=(d.className.match(/z-(sm|md|lg)/)||[])[1];if(d.dataset.z)z=d.dataset.z;else d.dataset.z=z;
  d.classList.remove('wrap','grow','z-sm','z-md','z-lg');d.classList.add('z-'+z);['borderWidth','fontSize'].forEach(k=>d.style[k]='');t.style.marginTop='';d.style.transform='none';d.style.animation='none';
- const over=()=>d.scrollHeight>d.clientHeight+1;
+ const over=()=>{const cs=getComputedStyle(d),inner=d.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),b=t.nextSibling;return t.offsetHeight+(b?b.offsetHeight+8:0)>inner+1||t.scrollWidth>t.clientWidth+1};
  const place=()=>{d.classList.remove('wrap');t.style.marginTop='';if(!CLIP[z]||!t.firstChild)return;const cs=getComputedStyle(d),R=d.getBoundingClientRect(),W=d.offsetWidth,H=d.offsetHeight,pl=parseFloat(cs.paddingLeft),pt=parseFloat(cs.paddingTop),cw=Math.max(0,W*CLIP[z][0]-pl+4),ch=Math.max(0,H*CLIP[z][1]-pt+4);
    const rg=document.createRange();rg.selectNodeContents(t);
    if([...rg.getClientRects()].some(r=>r.top<R.top+pt+ch&&r.left<R.left+pl+cw)){d.classList.add('wrap');d.style.setProperty('--cw',cw+'px');d.style.setProperty('--ch',ch+'px');
@@ -613,7 +613,7 @@ function fitOne(d){const t=d.firstChild;if(!t)return;let z=(d.className.match(/z
  const tryFit=()=>{for(const fs of [13.5,13,12.5,12,11.5,11]){d.style.fontSize=fs+'px';place();if(!over())return true}return false};
  let ok=tryFit();
  if(!ok&&z=='md'){d.classList.remove('z-md');d.classList.add('z-lg');z='lg';d.style.fontSize='';ok=tryFit()}
- if(!ok){d.classList.remove('wrap');d.classList.add('grow');d.style.fontSize='12px';const W=d.offsetWidth,k=W/536,bt=215*k,bl=66*k;d.style.borderWidth=bt+'px '+55*k+'px '+95*k+'px '+bl+'px';t.style.marginTop=(44-bt)+'px';d.classList.add('wrap');d.style.setProperty('--cw',Math.max(0,W*.34-bl-16+4)+'px');d.style.setProperty('--ch',Math.max(0,754*.28*k-44+4)+'px')}
+ if(!ok){d.classList.add('grow');d.style.fontSize='12px';const k=d.offsetWidth/542;d.style.borderWidth=110*k+'px '+50*k+'px '+150*k+'px '+52*k+'px'}
  d.style.transform='';d.style.animation=''}
 function fitBoard(){requestAnimationFrame(()=>document.querySelectorAll('#board .nt.z').forEach(fitOne))}
 addEventListener('resize',()=>{clearTimeout(window._fb);window._fb=setTimeout(fitBoard,200)});if(document.fonts)document.fonts.ready.then(fitBoard);
