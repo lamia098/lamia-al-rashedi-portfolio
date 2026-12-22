@@ -240,10 +240,43 @@ h2{margin:6px 0 0;font:italic 400 clamp(28px,3.4vw,40px)/1.1 "Playfair Display",
 .stack span{font-size:12.5px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.5);color:#4a5270}
 .go{margin-top:20px;display:inline-flex}
 .ml{margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
+.lc{position:relative;overflow:hidden;aspect-ratio:16/7;border-radius:20px;background:#1E1838;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:22px 26px;margin-bottom:20px;direction:ltr}
+.lc b{font:800 clamp(30px,5vw,54px)/1 Manrope,sans-serif;letter-spacing:-.02em;color:#fff}
+.lc i{font:500 clamp(15px,1.9vw,20px)/1.4 Tajawal,sans-serif;font-style:normal;color:#B8ADF4;direction:rtl;text-align:left}
+.lc svg{position:absolute;top:16px;right:18px;width:74px;height:auto;transform:rotate(10deg)}
+.team{font-size:13px;color:var(--mute);margin-top:14px}
+.gos{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.gos .go{margin-top:0}
+.ft li.lesson{background:#1E1838;border-color:#1E1838;color:#fff}.ft li.lesson::before{color:#E8679A}
 </style>
 <section class="card s3 rv" id="projects">
   <div class="lbl" data-en="Projects" data-ar="المشاريع">Projects</div>
   <div class="bf">
+    <div>
+      <div class="lc" aria-hidden="true">
+        <svg viewBox="0 0 80 44"><path fill="#E8679A" d="M6 0h68a6 6 0 0 1 6 6v9a7 7 0 0 0 0 14v9a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6v-9a7 7 0 0 0 0-14V6a6 6 0 0 1 6-6Z"/><path stroke="#1E1838" stroke-width="2" stroke-dasharray="3 4" d="M54 5v34"/></svg>
+        <b>LAST CALL</b><i>لا تفوّت اللحظة</i>
+      </div>
+      <h2>LAST CALL</h2>
+      <div style="font-size:18px;margin-top:4px" data-en="Don't miss the moment" data-ar="لا تفوّت اللحظة">Don't miss the moment</div>
+      <span class="st" data-en="UI/UX Designer (team project)" data-ar="مصممة UI/UX (مشروع فريق)">UI/UX Designer (team project)</span>
+      <p data-en="An app that sells unsold event tickets at lower prices in the last hours before the event, for people who decide on their plans the same day. UI/UX case study from the Tarmiz Design Bootcamp 2026 with Team Donut." data-ar="تطبيق يعرض تذاكر الفعاليات اللي ما انباعت قبل بدايتها بساعات، بسعر أقل، للي يقررون طلعتهم في نفس اليوم. دراسة حالة UI/UX في معسكر ترميز للتصميم 2026 مع فريق دونات.">An app that sells unsold event tickets at lower prices in the last hours before the event, for people who decide on their plans the same day. UI/UX case study from the Tarmiz Design Bootcamp 2026 with Team Donut.</p>
+      <div class="stack"><span>UI/UX</span><span>Figma</span><span>FigJam</span><span>User Research</span><span>Design System</span></div>
+      <div class="team" data-en="Team: Reem, Lamia, Yara, Elan, Raneem" data-ar="الفريق: ريم، لمياء، يارا، إيلان، رنيم">Team: Reem, Lamia, Yara, Elan, Raneem</div>
+      <div class="gos">
+        <a class="cta go" href="https://lastcall-donut.lovable.app/home" target="_blank" rel="noopener" style="align-items:center" data-en="Live app ↗" data-ar="جرّب التطبيق ↗">Live app ↗</a>
+        <a class="cta go" href="https://www.figma.com/proto/NOFzzzu2rhC1g0k14tfcfC" target="_blank" rel="noopener" style="align-items:center" data-en="Figma prototype ↗" data-ar="النموذج على Figma ↗">Figma prototype ↗</a>
+      </div>
+    </div>
+    <ul class="ft">
+      <li data-en="Research: 5 interviews, a survey, and benchmarking Webook and HotelTonight." data-ar="بحث: 5 مقابلات، استبيان، ومقارنة مع Webook و HotelTonight."></li>
+      <li data-en="Persona: &quot;Sara, 24&quot;." data-ar="شخصية: &quot;سارة، 24 سنة&quot;."></li>
+      <li data-en="A 4-step booking flow instead of 5." data-ar="مسار حجز من 4 خطوات بدل 5."></li>
+      <li data-en="Design system: Cairo font, colors as variables." data-ar="نظام تصميم: خط Cairo، وألوان كمتغيرات."></li>
+      <li data-en="Error and empty states." data-ar="حالات الخطأ والحالات الفاضية."></li>
+      <li class="lesson" data-en="Lesson: the decision to go out is spontaneous, so the app has to be faster than it." data-ar="الدرس: قرار الطلعة لحظي، فالتطبيق لازم يكون أسرع منه."></li>
+    </ul>
+  </div>
+  <div class="bf ml">
     <div>
       <h2>Brainify</h2>
       <div style="font-size:18px;margin-top:4px" data-en="AI Platform for Marketing Content" data-ar="منصة ذكاء اصطناعي للمحتوى التسويقي">AI Platform for Marketing Content</div>

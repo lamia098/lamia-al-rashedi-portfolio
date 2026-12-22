@@ -19,7 +19,7 @@ export function Card({
   children: ReactNode;
 }) {
   return (
-    <Reveal id={id} className={className} delay={delay}>
+    <Reveal {...(id ? { id } : {})} {...(className ? { className } : {})} delay={delay}>
       <div className={cn("card-glass h-full p-6 sm:p-7", cardClassName)}>{children}</div>
     </Reveal>
   );

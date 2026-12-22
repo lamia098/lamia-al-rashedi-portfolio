@@ -1,3 +1,2 @@
 # Roadmap
-- [ ] Dark monochrome glass-dashboard redesign (bento grid, top bar with certificate search, hero, widgets, gallery, projects, footer)
-- [ ] New bio (EN/AR) in the message bubble, short line in the "Analyzing skills" card, 3 stat chips in the hero
+- [x] Add LAST CALL as the first project card (English and Arabic)
